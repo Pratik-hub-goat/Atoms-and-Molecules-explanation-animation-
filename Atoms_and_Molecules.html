@@ -1,0 +1,2283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atoms and Molecules | Team Extraordinary</title>
+
+<style>
+:root {
+  --bg: #061521;
+  --panel: #102b3b;
+  --panel2: #16394a;
+  --cyan: #65e6ef;
+  --mint: #8df3c5;
+  --gold: #ffd27a;
+  --pink: #ff9fbd;
+  --white: #effaff;
+  --muted: #a9c5d0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--white);
+  background:
+    radial-gradient(ellipse at 50% 0%, #19465b 0%, transparent 55%),
+    linear-gradient(145deg, #061521, #02080e);
+  font-family: system-ui, Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+button, select {
+  font: inherit;
+}
+
+button {
+  color: var(--white);
+  background: #17394b;
+  border: 1px solid #65e6ef55;
+  border-radius: 12px;
+  padding: 10px 15px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+button:hover {
+  background: #20536a;
+  border-color: var(--cyan);
+  transform: translateY(-2px);
+}
+
+button:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+  transform: none;
+}
+
+header {
+  max-width: 1200px;
+  margin: auto;
+  padding: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  color: #05202a;
+  font-size: 20px;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--cyan), var(--mint));
+  box-shadow: 0 0 25px #65e6ef55;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: clamp(18px, 3vw, 25px);
+}
+
+.brand p {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.voice-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.voice-tools label {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+select {
+  max-width: 210px;
+  padding: 9px;
+  color: white;
+  background: #102b3b;
+  border: 1px solid #65e6ef55;
+  border-radius: 10px;
+}
+
+main {
+  max-width: 1200px;
+  margin: auto;
+  padding: 5px 18px 30px;
+}
+
+.topline {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 12px;
+  margin: 10px 0;
+}
+
+.progress-track {
+  height: 5px;
+  border-radius: 20px;
+  background: #19394a;
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+#progressBar {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--cyan), var(--mint));
+  transition: width .5s ease;
+}
+
+.stage {
+  min-height: 470px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 25px;
+  border: 1px solid #65e6ef33;
+  background:
+    radial-gradient(circle at 20% 25%, #65e6ef15, transparent 30%),
+    radial-gradient(circle at 80% 80%, #ff9fbd12, transparent 35%),
+    linear-gradient(145deg, #123548, #061522 75%);
+  box-shadow: 0 20px 65px #0008;
+  perspective: 1100px;
+}
+
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      115deg,
+      transparent 0 65px,
+      #a8e9f008 66px 67px
+    );
+  animation: backgroundDrift 25s linear infinite;
+}
+
+@keyframes backgroundDrift {
+  to { transform: translate(130px, 60px) rotate(-8deg); }
+}
+
+.scene {
+  min-height: 470px;
+  position: relative;
+  z-index: 2;
+  padding: clamp(18px, 4vw, 38px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: center;
+  animation: sceneEnter .75s cubic-bezier(.2,.8,.2,1);
+}
+
+@keyframes sceneEnter {
+  from {
+    opacity: 0;
+    transform: translateX(45px) rotateY(-7deg) scale(.97);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+.lesson-number {
+  color: var(--cyan);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.scene h2 {
+  font-size: clamp(25px, 4vw, 40px);
+  line-height: 1.12;
+  margin: 10px 0 15px;
+}
+
+.scene p, .scene li {
+  color: #d6eaf0;
+  line-height: 1.65;
+}
+
+.scene li {
+  margin: 7px 0;
+}
+
+.scene ul {
+  padding-left: 20px;
+}
+
+.highlight {
+  color: var(--mint);
+  font-weight: 750;
+}
+
+.visual-area {
+  min-height: 290px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 20px;
+  background: radial-gradient(ellipse, #1c5368aa, transparent 70%);
+  transform-style: preserve-3d;
+}
+
+.visual-area::after {
+  content: "";
+  position: absolute;
+  width: 85%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #65e6ef88, transparent);
+  bottom: 30px;
+}
+
+.visual-caption {
+  position: absolute;
+  bottom: 8px;
+  z-index: 5;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.info-panel {
+  margin-top: 13px;
+  padding: 16px;
+  border: 1px solid #65e6ef33;
+  border-radius: 17px;
+  background: #071a28dd;
+  backdrop-filter: blur(8px);
+}
+
+.info-panel h3 {
+  margin: 0 0 8px;
+  color: var(--gold);
+  font-size: 15px;
+}
+
+.info-panel p {
+  margin: 7px 0;
+  color: #c8e0e8;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.formula {
+  margin: 10px 0;
+  padding: 12px;
+  border-radius: 11px;
+  border: 1px solid #8df3c544;
+  background: #03121d;
+  color: var(--mint);
+  font-family: Consolas, monospace;
+  font-size: clamp(15px, 2vw, 20px);
+  overflow-wrap: anywhere;
+}
+
+.narration {
+  margin: 16px 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+#voiceStatus {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.nav-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+#sceneGrid {
+  display: flex;
+  gap: 5px;
+  justify-content: center;
+  flex-wrap: wrap;
+  max-width: 420px;
+}
+
+.scene-dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #456475;
+}
+
+.scene-dot.active {
+  background: var(--cyan);
+  box-shadow: 0 0 12px var(--cyan);
+}
+
+footer {
+  padding: 20px;
+  text-align: center;
+  color: #7897a5;
+  font-size: 11px;
+}
+
+/* 3D OBJECTS */
+
+.atom-core {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, white, #ffd27a 30%, #d56d36 75%);
+  box-shadow: 0 0 35px #ffc46c99, inset -8px -10px 15px #6b281e77;
+  animation: corePulse 3s ease-in-out infinite;
+}
+
+@keyframes corePulse {
+  50% { transform: scale(1.1); }
+}
+
+.orbit {
+  position: absolute;
+  width: 220px;
+  height: 105px;
+  border: 1px solid #65e6ef99;
+  border-radius: 50%;
+  transform: rotateX(68deg) rotateZ(-20deg);
+  animation: orbitSpin 7s linear infinite;
+}
+
+.orbit.two {
+  width: 275px;
+  height: 135px;
+  border-color: #8df3c588;
+  transform: rotateX(68deg) rotateZ(55deg);
+  animation-duration: 10s;
+}
+
+@keyframes orbitSpin {
+  to { rotate: 0 0 1 360deg; }
+}
+
+.electron {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  position: absolute;
+  background: radial-gradient(circle at 30% 25%, white, var(--cyan) 45%, #08718e);
+  box-shadow: 0 0 18px var(--cyan);
+  animation: electronTravel 5s linear infinite;
+}
+
+@keyframes electronTravel {
+  from { transform: rotate(0deg) translateX(115px) rotate(0deg); }
+  to { transform: rotate(360deg) translateX(115px) rotate(-360deg); }
+}
+
+.molecule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  animation: moleculeTravel 4s ease-in-out infinite alternate;
+}
+
+@keyframes moleculeTravel {
+  to { transform: translate3d(18px,-12px,35px) rotateY(18deg); }
+}
+
+.ball {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  position: relative;
+  z-index: 2;
+  color: #061521;
+  font-size: 17px;
+  font-weight: 900;
+  box-shadow: inset -8px -10px 15px #0005, 0 12px 20px #0006;
+}
+
+.ball.small {
+  width: 43px;
+  height: 43px;
+  font-size: 13px;
+}
+
+.red {
+  background: radial-gradient(circle at 28% 22%, white, #ff8585 32%, #b9334a);
+}
+
+.white-ball {
+  background: radial-gradient(circle at 28% 22%, white, #e2f0f3 40%, #7894a0);
+}
+
+.blue-ball {
+  background: radial-gradient(circle at 28% 22%, white, #83c2ff 32%, #2865b5);
+}
+
+.green-ball {
+  background: radial-gradient(circle at 28% 22%, white, #8df3c5 32%, #218c69);
+}
+
+.gold-ball {
+  background: radial-gradient(circle at 28% 22%, white, #ffd27a 32%, #bd772a);
+}
+
+.bond {
+  width: 34px;
+  height: 8px;
+  margin: 0 -3px;
+  z-index: 1;
+  background: linear-gradient(#e4fbff, #477c8c);
+  box-shadow: 0 3px 6px #0008;
+}
+
+.floating-label {
+  position: absolute;
+  z-index: 4;
+  padding: 7px 11px;
+  border-radius: 10px;
+  border: 1px solid #65e6ef55;
+  background: #061521dd;
+  color: var(--mint);
+  font-size: 12px;
+  animation: labelFloat 3s ease-in-out infinite alternate;
+}
+
+@keyframes labelFloat {
+  to { transform: translateY(-10px); }
+}
+
+@media(max-width:760px) {
+  .scene {
+    grid-template-columns: 1fr;
+    padding: 20px;
+    gap: 8px;
+  }
+
+  .stage, .scene {
+    min-height: 0;
+  }
+
+  .visual-area {
+    min-height: 235px;
+  }
+
+  .controls {
+    justify-content: center;
+  }
+
+  #sceneDots {
+    order: 3;
+    width: 100%;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">TE</div>
+    <div>
+      <h1>Atoms & Molecules</h1>
+      <p>Team Extraordinary · Class 9 Science</p>
+    </div>
+  </div>
+
+  <div class="voice-tools">
+    <label for="voiceSelect">Narration language</label>
+    <select id="voiceSelect" aria-label="Choose narration language">
+      <option value="en">English</option>
+      <option value="bn">বাংলা</option>
+      <option value="hi">हिन्दी</option>
+    </select>
+    <span id="voiceStatus" role="status" aria-live="polite" style="font-size:11px;color:var(--muted);max-width:190px">Checking available language voices…</span>
+    <button id="stopButton">Stop voice</button>
+  </div>
+</header>
+
+<main>
+
+  <div class="topline">
+    <span id="topicLabel">Preparing the molecular laboratory...</span>
+    <span id="progressText">0% complete</span>
+  </div>
+
+  <div class="progress-track">
+    <div id="progressBar"></div>
+  </div>
+
+  <section class="stage" id="stage"></section>
+
+  <div class="narration">
+    <button id="playButton">▶ Play narration</button>
+    <button id="pauseButton">Ⅱ Pause</button>
+    <button id="replayButton">↻ Replay scene</button>
+    <span id="voiceStatus">Select a voice and begin.</span>
+  </div>
+
+  <div class="controls">
+    <div class="nav-buttons">
+      <button id="previousButton">← Previous</button>
+      <button id="nextButton">Next →</button>
+    </div>
+
+    <div id="sceneGrid"></div>
+
+    <button id="restartButton">Start over</button>
+  </div>
+
+</main>
+
+<footer>
+  TEAM EXTRAORDINARY STUDY GROUP · CLASS 9 SCIENCE
+  <br>
+  Browser narration uses your device's available speech voices.
+</footer>
+
+<script>
+
+/* CHUNK 2 WILL BEGIN HERE: LESSON SCENES AND NARRATION */
+const lessonScenes = [
+
+/* =========================================
+   TOPIC 1 — EARLY IDEAS ABOUT MATTER
+========================================= */
+
+{
+  topic: "01 · Early ideas",
+  title: "A question that changed chemistry",
+  body: `
+    <p>Look around you. A book, water, air and even the tiny dust particles in sunlight are all forms of <span class="highlight">matter</span>.</p>
+    <p>But what is matter actually made of?</p>
+    <p>Can we keep cutting a piece of matter into smaller and smaller pieces forever? Or is there a limit?</p>
+    <div class="formula">Matter → extremely tiny particles</div>
+    <p>This question led to the development of the atomic idea.</p>
+  `,
+  visual: `
+    <div style="position:relative;width:100%;height:260px;display:grid;place-items:center">
+      <div class="ball gold-ball" style="width:110px;height:110px;font-size:15px;animation:objectApproach 4s infinite alternate">MATTER</div>
+      <div class="floating-label" style="top:25px;left:8%">BOOK</div>
+      <div class="floating-label" style="top:45px;right:8%">WATER</div>
+      <div class="floating-label" style="bottom:55px;left:10%">AIR</div>
+      <div class="floating-label" style="bottom:40px;right:8%">METALS</div>
+    </div>
+  `,
+  caption: "Different materials, one big question",
+  narration: `
+    Welcome to our first investigation. Everything around us that has mass and occupies space is called matter. A book, water, air and metals are all examples. But what is matter made of? Can we continue dividing a piece of matter into smaller pieces forever? Or does it have extremely tiny building blocks? This question inspired early thinkers to propose that matter is made of tiny particles. We will now travel back to the earliest ideas about atoms.
+  `
+},
+
+{
+  topic: "01 · Early ideas",
+  title: "The idea of Parmanu",
+  body: `
+    <p>Ancient Indian philosopher <b>Kanad</b> proposed that matter was made of very tiny particles.</p>
+    <p>He suggested that repeated division would eventually reach an extremely small particle that could no longer be divided.</p>
+    <div class="formula">Parmanu = an extremely tiny particle</div>
+    <p>This was an early philosophical explanation of matter, not a conclusion based on modern laboratory experiments.</p>
+  `,
+  visual: `
+    <div style="position:relative;width:100%;height:260px;display:flex;align-items:center;justify-content:center;gap:10px">
+      <div class="ball gold-ball" style="width:100px;height:100px">MATTER</div>
+      <div style="font-size:30px;color:var(--cyan)">→</div>
+      <div class="ball green-ball" style="width:65px;height:65px">SMALL</div>
+      <div style="font-size:30px;color:var(--cyan)">→</div>
+      <div class="ball blue-ball" style="width:30px;height:30px"></div>
+      <div class="floating-label" style="bottom:22px;left:35%">PARMANU</div>
+    </div>
+  `,
+  caption: "A large piece becomes smaller and smaller",
+  narration: `
+    Ancient Indian philosopher Kanad proposed that matter consisted of very tiny particles. He suggested that when matter was divided again and again, we would eventually reach an extremely small particle that could not be divided further. This idea is associated with the word Parmanu. Remember that this was an early philosophical idea. It was not yet the experimental atomic theory used in modern chemistry.
+  `
+},
+
+{
+  topic: "01 · Early ideas",
+  title: "The Greek idea of atomos",
+  body: `
+    <p>Ancient Greek philosopher <b>Democritus</b> also suggested that matter was made of tiny particles.</p>
+    <p>He used the word <span class="highlight">atomos</span>, meaning indivisible.</p>
+    <p>These early ideas were important because they suggested that matter might have a particle-based structure.</p>
+    <div class="formula">Atomos = indivisible</div>
+  `,
+  visual: `
+    <div style="position:relative;width:100%;height:260px;display:grid;place-items:center">
+      <div class="orbit"></div>
+      <div class="orbit two"></div>
+      <div class="atom-core"></div>
+      <div class="floating-label" style="top:25px;left:12%">ANCIENT GREECE</div>
+      <div class="floating-label" style="bottom:35px;right:10%">ATOMOS</div>
+    </div>
+  `,
+  caption: "The early particle idea travels across civilizations",
+  narration: `
+    Ancient Greek philosopher Democritus also proposed that matter was made of very tiny particles. He used the word atomos, which means indivisible. The Indian idea of Parmanu and the Greek idea of atomos both show that people had begun thinking about tiny building blocks of matter. However, these ideas were not enough to establish modern atomic theory. For that, scientists needed experimental evidence and accurate measurements.
+  `
+},
+
+/* =========================================
+   TOPIC 2 — LAW OF CONSERVATION OF MASS
+========================================= */
+
+{
+  topic: "02 · Laws of chemical combination",
+  title: "A chemical reaction begins",
+  body: `
+    <p>In a chemical reaction, starting substances change into new substances.</p>
+    <p>The starting substances are called <span class="highlight">reactants</span>.</p>
+    <p>The new substances formed are called <span class="highlight">products</span>.</p>
+    <div class="formula">Reactants → Products</div>
+    <p>But does the total mass change during a chemical reaction?</p>
+  `,
+  visual: `
+    <div style="position:relative;width:100%;height:260px;display:flex;align-items:center;justify-content:center;gap:18px">
+      <div class="molecule">
+        <div class="ball blue-ball">A</div>
+        <div class="bond"></div>
+        <div class="ball red">B</div>
+      </div>
+      <div style="font-size:35px;color:var(--gold);animation:arrowTravel 2s infinite alternate">→</div>
+      <div class="molecule">
+        <div class="ball green-ball">A</div>
+        <div class="bond"></div>
+        <div class="ball gold-ball">B</div>
+      </div>
+      <div class="floating-label" style="bottom:24px;left:15%">REACTANTS</div>
+      <div class="floating-label" style="bottom:24px;right:15%">PRODUCTS</div>
+    </div>
+  `,
+  caption: "The arrangement changes during a reaction",
+  narration: `
+    A chemical reaction changes one or more starting substances into new substances. The starting substances are called reactants, and the substances formed are called products. During the reaction, atoms are rearranged to form new combinations. This leads to an important question: when a reaction takes place, is matter lost, gained, or conserved? Antoine Lavoisier investigated this question and established an important law.
+  `
+},
+
+{
+  topic: "02 · Laws of chemical combination",
+  title: "Lavoisier's law",
+  body: `
+    <p><b>Antoine Lavoisier</b> established the <span class="highlight">Law of Conservation of Mass</span>.</p>
+    <p><b>Statement:</b> Mass can neither be created nor destroyed in a chemical reaction.</p>
+    <div class="formula">Total mass of reactants = Total mass of products</div>
+    <p>The total mass remains unchanged when all substances taking part in the reaction are included.</p>
+  `,
+  visual: `
+    <div style="position:relative;width:100%;height:260px;display:grid;place-items:center">
+      <div style="position:absolute;width:220px;height:155px;border:4px solid #8bd6e5;border-radius:25px 25px 35px 35px;background:#65e6ef0c;box-shadow:0 0 25px #65e6ef22;animation:containerPulse 3s infinite alternate">
+        <div style="position:absolute;bottom:15px;left:15px;right:15px;height:60px;border-radius:10px;background:linear-gradient(90deg,#65e6ef55,#8df3c555);animation:liquidMove 3s infinite alternate"></div>
+        <div class="ball gold-ball" style="position:absolute;width:30px;height:30px;left:45px;top:35px"></div>
+        <div class="ball red" style="position:absolute;width:24px;height:24px;right:45px;top:50px"></div>
+      </div>
+      <div class="floating-label" style="top:20px">CLOSED SYSTEM</div>
+      <div class="floating-label" style="bottom:15px">MASS IS CONSERVED</div>
+    </div>
+  `,
+  caption: "A closed system keeps the complete reaction together",
+  narration: `
+    Antoine Lavoisier established the Law of Conservation of Mass. It states that mass can neither be created nor destroyed in a chemical reaction. The total mass of all the reactants is equal to the total mass of all the products. This means that when a chemical reaction takes place, the atoms are rearranged, but the total mass remains the same. To measure this correctly, all the substances taking part in the reaction must be included.
+  `
+},
+
+{
+  topic: "02 · Laws of chemical combination",
+  title: "Why the flask must be closed",
+  body: `
+    <p>Imagine carrying out a reaction in a flask.</p>
+    <p>If the flask is open, a gas may escape or a gas from the surroundings may enter.</p>
+    <p>The measured mass could then appear to change, even though the law of conservation of mass is not violated.</p>
+    <div class="formula">Closed system → matter cannot escape or enter</div>
+    <p>A cork or stopper helps keep the reaction system closed.</p>
+  `,
+  visual: `
+    <div style="position:relative;width:100%;height:260px;display:flex;align-items:center;justify-content:space-evenly">
+      <div style="text-align:center">
+        <div style="width:90px;height:125px;border:3px solid #ff9fbd;border-top:0;border-radius:0 0 25px 25px;position:relative">
+          <div style="position:absolute;top:15px;left:10px;width:64px;height:45px;background:#ff9fbd44;border-radius:50%"></div>
+          <div style="position:absolute;top:-12px;left:18px;width:50px;height:12px;background:#ff9fbd;border-radius:5px"></div>
+          <div style="position:absolute;top:-50px;left:40px;color:var(--pink);font-size:24px">↑</div>
+        </div>
+        <p style="color:var(--pink);font-size:12px">OPEN</p>
+      </div>
+      <div style="font-size:30px;color:var(--gold)">VS</div>
+      <div style="text-align:center">
+        <div style="width:90px;height:125px;border:3px solid #8df3c5;border-top:0;border-radius:0 0 25px 25px;position:relative">
+          <div style="position:absolute;top:15px;left:10px;width:64px;height:45px;background:#8df3c555;border-radius:50%"></div>
+          <div style="position:absolute;top:-12px;left:18px;width:50px;height:12px;background:#8df3c5;border-radius:5px"></div>
+        </div>
+        <p style="color:var(--mint);font-size:12px">CLOSED</p>
+      </div>
+    </div>
+  `,
+  caption: "An open flask and a sealed flask",
+  narration: `
+    Why is a closed flask important in the textbook experiment? Suppose a gas is produced during a reaction. In an open flask, that gas may escape into the surroundings. If we weigh only the flask and its remaining contents, the measured mass may appear to decrease. This does not mean mass has been destroyed. Some matter has simply left the measured system. A cork or stopper prevents substances from entering or escaping, allowing us to compare the total mass of the complete reaction system before and after.
+  `
+},
+
+{
+  topic: "02 · Laws of chemical combination",
+  title: "The mass-balance experiment",
+  body: `
+    <p>In the textbook's closed-system activity, the mass is measured before and after the reaction.</p>
+    <p>The important observation is that the total mass remains the same.</p>
+    <p>Consider this numerical mass balance:</p>
+    <div class="formula">5.3 g + 6.0 g = 2.2 g + 0.9 g + 8.2 g</div>
+    <p>Reactant total = <b>11.3 g</b>.</p>
+    <p>Product total = <b>11.3 g</b>.</p>
+  `,
+  visual: `
+    <div style="position:relative;width:100%;height:260px;display:grid;place-items:center">
+      <div style="display:flex;align-items:center;gap:12px;animation:balanceTravel 4s infinite alternate">
+        <div class="ball gold-ball">5.3</div>
+        <div style="font-size:22px">+</div>
+        <div class="ball blue-ball">6.0</div>
+      </div>
+      <div style="position:absolute;top:115px;font-size:30px;color:var(--mint)">=</div>
+      <div style="position:absolute;bottom:38px;display:flex;gap:7px;align-items:center">
+        <div class="ball red small">2.2</div>
+        <div class="ball green-ball small">0.9</div>
+        <div class="ball white-ball small">8.2</div>
+      </div>
+      <div class="floating-label" style="top:15px">11.3 g TOTAL</div>
+    </div>
+  `,
+  caption: "Equal total mass before and after",
+  narration: `
+    Let us examine the numbers. The reactants have masses of five point three grams and six grams. Adding them gives eleven point three grams. The products have masses of two point two grams, zero point nine grams, and eight point two grams. Their total is also eleven point three grams. Both sides are equal. This is an example of the Law of Conservation of Mass. Always add the masses of all reactants and all products before comparing them.
+  `
+},
+
+/* =========================================
+   TOPIC 3 — LAW OF CONSTANT PROPORTIONS
+========================================= */
+
+{
+  topic: "03 · Law of constant proportions",
+  title: "Does a compound have a fixed recipe?",
+  body: `
+    <p>Suppose we collect water from rain, a river and a laboratory.</p>
+    <p>Will the elements in pure water be present in different mass ratios?</p>
+    <p>No. Every pure sample of a particular compound has the same fixed proportion of elements by mass.</p>
+    <div class="formula">Same pure compound → same mass ratio</div>
+  `,
+  visual: `
+    <div style="position:relative;width:100%;height:260px;display:flex;align-items:center;justify-content:space-evenly">
+      <div style="text-align:center">
+        <div class="molecule"><div class="ball red"></div><div class="bond"></div><div class="ball white-ball small"></div><div class="bond"></div><div class="ball white-ball small"></div></div>
+        <p>RAIN WATER</p>
+      </div>
+      <div style="text-align:center">
+        <div class="molecule"><div class="ball red"></div><div class="bond"></div><div class="ball white-ball small"></div><div class="bond"></div><div class="ball white-ball small"></div></div>
+        <p>RIVER WATER</p>
+      </div>
+      <div style="text-align:center">
+        <div class="molecule"><div class="ball red"></div><div class="bond"></div><div class="ball white-ball small"></div><div class="bond"></div><div class="ball white-ball small"></div></div>
+        <p>PURE LAB WATER</p>
+      </div>
+    </div>
+  `,
+  caption: "Different sources, same water molecule",
+  narration: `
+    Now let us study the second law. Imagine collecting pure water from different sources, such as rain, a river, or a laboratory. The samples may have different total masses, but the composition of pure water remains the same. Every water molecule contains hydrogen and oxygen in a fixed atomic ratio. This means that the mass ratio of hydrogen to oxygen is also fixed. Joseph Proust established the Law of Constant Proportions to describe this fact.
+  `
+},
+
+{
+  topic: "03 · Law of constant proportions",
+  title: "Proust's law",
+  body: `
+    <p><b>Joseph Proust</b> proposed the <span class="highlight">Law of Constant Proportions</span>, also known as the law of definite proportions.</p>
+    <p><b>Statement:</b> A pure chemical compound always contains the same elements combined in the same fixed proportion by mass.</p>
+    <p>This remains true regardless of the source of the compound or the method used to prepare it.</p>
+    <div class="formula">Fixed elements + fixed mass ratio</div>
+  `,
+  visual: `
+    <div style="position:relative;width:100%;height:260px;display:grid;place-items:center">
+      <div style="width:220px;height:160px;border:2px solid #65e6ef77;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:8px;animation:containerPulse 3s infinite alternate">
+        <div style="width:55px;height:110px;background:#65e6ef55;border-radius:12px;display:grid;place-items:center;color:white;font-weight:bold">H</div>
+        <div style="width:55px;height:110px;background:#ff858555;border-radius:12px;display:grid;place-items:center;color:white;font-weight:bold">O</div>
+      </div>
+      <div class="floating-label" style="top:20px">FIXED COMPOSITION</div>
+    </div>
+  `,
+  caption: "A pure compound has a definite composition",
+  narration: `
+    Joseph Proust proposed the Law of Constant Proportions, which is also called the law of definite proportions. It states that a pure chemical compound always contains the same elements combined in the same fixed proportion by mass. The source of the compound does not change this ratio, and the method of preparation does not change it either. The law applies to pure compounds. Mixtures are different because their components can be present in varying proportions.
+  `
+},
+
+{
+  topic: "03 · Law of constant proportions",
+  title: "Worked example: water",
+  body: `
+    <p>In water, the mass ratio of hydrogen to oxygen is:</p>
+    <div class="formula">Hydrogen : Oxygen = 1 : 8</div>
+    <p>Therefore, in 9 g of water:</p>
+    <ul>
+      <li>Hydrogen = 1 g</li>
+      <li>Oxygen = 8 g</li>
+    </ul>
+    <p>In 18 g of water, both masses double:</p>
+    <ul>
+      <li>Hydrogen = 2 g</li>
+      <li>Oxygen = 16 g</li>
+    </ul>
+  `,
+  visual: `
+    <div style="position:relative;width:100%;height:260px;display:grid;place-items:center">
+      <div style="width:220px">
+        <div style="display:flex;height:55px;border-radius:12px;overflow:hidden;animation:barGrow 3s ease-out">
+          <div style="width:11.11%;background:#8df3c5;display:grid;place-items:center;color:#061521;font-weight:bold">H</div>
+          <div style="width:88.89%;background:#65a9e8;display:grid;place-items:center;color:#061521;font-weight:bold">O</div>
+        </div>
+        <p style="text-align:center">1 g : 8 g</p>
+        <div style="display:flex;height:55px;border-radius:12px;overflow:hidden;margin-top:15px;animation:barGrow 3s ease-out">
+          <div style="width:11.11%;background:#8df3c5"></div>
+          <div style="width:88.89%;background:#65a9e8"></div>
+        </div>
+        <p style="text-align:center">2 g : 16 g</p>
+      </div>
+    </div>
+  `,
+  caption: "The ratio stays constant as the sample becomes larger",
+  narration: `
+    Let us solve the water example carefully. The mass ratio of hydrogen to oxygen in water is one to eight. That means nine grams of water contain one gram of hydrogen and eight grams of oxygen. Now double the sample to eighteen grams. The hydrogen mass becomes two grams, and the oxygen mass becomes sixteen grams. The ratio is still two to sixteen, which simplifies to one to eight. The total sample mass changes, but the composition ratio stays fixed.
+  `
+},
+
+{
+  topic: "03 · Law of constant proportions",
+  title: "Another example: ammonia",
+  body: `
+    <p>Ammonia contains nitrogen and hydrogen.</p>
+    <div class="formula">Nitrogen : Hydrogen = 14 : 3 by mass</div>
+    <p>For 17 g of ammonia:</p>
+    <ul>
+      <li>Nitrogen = 14 g</li>
+      <li>Hydrogen = 3 g</li>
+    </ul>
+    <p>Any pure sample of ammonia has the same nitrogen-to-hydrogen mass ratio.</p>
+  `,
+  visual: `
+    <div style="position:relative;width:100%;height:260px;display:grid;place-items:center">
+      <div class="molecule" style="position:relative;width:200px;height:180px">
+        <div class="ball blue-ball" style="position:absolute;top:10px;left:72px;width:65px;height:65px">N</div>
+        <div class="ball white-ball small" style="position:absolute;top:105px;left:15px">H</div>
+        <div class="ball white-ball small" style="position:absolute;top:105px;left:85px">H</div>
+        <div class="ball white-ball small" style="position:absolute;top:105px;left:155px">H</div>
+        <div style="position:absolute;top:70px;left:99px;width:4px;height:42px;background:#d9f5ff"></div>
+        <div style="position:absolute;top:78px;left:49px;width:50px;height:4px;background:#d9f5ff;transform:rotate(35deg)"></div>
+        <div style="position:absolute;top:78px;left:102px;width:50px;height:4px;background:#d9f5ff;transform:rotate(-35deg)"></div>
+      </div>
+      <div class="floating-label" style="bottom:5px">NH₃ · AMMONIA</div>
+    </div>
+  `,
+  caption: "One nitrogen atom combines with three hydrogen atoms in each ammonia molecule.",
+  narration: "Ammonia contains nitrogen and hydrogen in a fixed mass ratio of fourteen to three. A sample of seventeen grams of ammonia contains fourteen grams of nitrogen and three grams of hydrogen. This ratio remains the same for every pure sample of ammonia. Its formula is N H three, showing one nitrogen atom and three hydrogen atoms in each molecule."
+},
+{
+  topic: "Atoms and symbols",
+  title: "What exactly is an atom?",
+  body: `
+    <p>An <strong>atom</strong> is the smallest particle of an element that takes part in a chemical reaction.</p>
+    <p>Atoms are extremely small. Their sizes are commonly expressed using the nanometre (nm).</p>
+    <div class="equation">1 nm = 10⁻⁹ m</div>
+    <p>Even a tiny speck of matter contains an enormous number of atoms.</p>
+  `,
+  visual: `
+    <div class="molecule">
+      <div class="ball atom-core" style="width:90px;height:90px;background:radial-gradient(circle at 35% 30%,#fff2a8,#f59e0b 48%,#92400e);"></div>
+      <div class="floating-label" style="top:8%;left:8%;">Extremely small</div>
+      <div class="floating-label" style="bottom:8%;right:4%;">Atom</div>
+    </div>
+  `,
+  caption: "Atoms are far too small to be seen with the naked eye.",
+  narration: "An atom is the smallest particle of an element that takes part in a chemical reaction. Atoms are extremely small, so scientists use very small units such as the nanometre to describe their dimensions. One nanometre is equal to ten to the power minus nine metres."
+},
+{
+  topic: "Atoms and symbols",
+  title: "How are elements represented?",
+  body: `
+    <p>Every element has a chemical symbol. Symbols are internationally accepted abbreviations.</p>
+    <p>Most symbols contain one or two letters:</p>
+    <div class="equation">Hydrogen — H &nbsp; Oxygen — O</div>
+    <div class="equation">Carbon — C &nbsp; Calcium — Ca</div>
+    <p>The first letter is always capital. The second letter, when present, is lowercase.</p>
+  `,
+  visual: `
+    <div class="molecule">
+      <div class="ball" style="background:#38bdf8;">H</div>
+      <div class="ball" style="background:#ef4444;">O</div>
+      <div class="ball" style="background:#64748b;">C</div>
+      <div class="ball" style="background:#22c55e;">Ca</div>
+    </div>
+    <div class="floating-label" style="bottom:10%;left:10%;">Capital first letter</div>
+  `,
+  caption: "The first letter is capital; the second, if any, is lowercase.",
+  narration: "Each element is represented by a chemical symbol. A symbol may contain one or two letters. The first letter is always written in capital form, while the second letter, if present, is written in lowercase. For example, the symbol of carbon is capital C, while calcium is written as capital C followed by lowercase a."
+},
+{
+  topic: "Atoms and symbols",
+  title: "Why do some symbols look unusual?",
+  body: `
+    <p>Some element symbols come from their Latin names.</p>
+    <div class="equation">Sodium — Na (Natrium)</div>
+    <div class="equation">Potassium — K (Kalium)</div>
+    <div class="equation">Iron — Fe (Ferrum)</div>
+    <div class="equation">Copper — Cu (Cuprum)</div>
+    <p>Remember: <strong>Co</strong> and <strong>CO</strong> do not mean the same thing.</p>
+    <p>Co is the symbol for cobalt. CO is the formula for carbon monoxide.</p>
+  `,
+  visual: `
+    <div class="molecule">
+      <div class="ball" style="background:#64748b;">Na</div>
+      <div class="ball" style="background:#a78bfa;">K</div>
+      <div class="ball" style="background:#f97316;">Fe</div>
+      <div class="ball" style="background:#14b8a6;">Cu</div>
+    </div>
+    <div class="floating-label" style="top:8%;left:8%;">Latin origins</div>
+  `,
+  caption: "Capitalisation changes chemical meaning.",
+  narration: "Some chemical symbols are based on the Latin names of elements. Sodium is Na from Natrium, potassium is K from Kalium, iron is Fe from Ferrum, and copper is Cu from Cuprum. Be careful with capitalisation. Co represents cobalt, whereas CO represents a compound containing carbon and oxygen."
+},
+{
+  topic: "Atomic mass",
+  title: "Why do we need atomic mass?",
+  body: `
+    <p>Atoms are too small to weigh conveniently in grams one by one.</p>
+    <p>Scientists therefore compare their masses using a standard unit called the <strong>unified atomic mass unit</strong>, represented by <strong>u</strong>.</p>
+    <p>The standard is based on the carbon-12 atom.</p>
+  `,
+  visual: `
+    <div class="molecule">
+      <div class="ball atom-core" style="width:100px;height:100px;background:radial-gradient(circle at 35% 30%,#d1fae5,#059669 55%,#064e3b);"></div>
+      <div class="floating-label" style="top:8%;left:10%;">Carbon-12</div>
+      <div class="floating-label" style="bottom:8%;right:5%;">Reference standard</div>
+    </div>
+  `,
+  caption: "Carbon-12 provides the reference for atomic mass.",
+  narration: "Atoms have incredibly small masses. Instead of using grams for individual atoms, scientists use the unified atomic mass unit, written as u. The carbon-12 atom is used as the reference standard for this unit."
+},
+{
+  topic: "Atomic mass",
+  title: "What is one atomic mass unit?",
+  body: `
+    <p>One atomic mass unit is defined as exactly one-twelfth of the mass of one carbon-12 atom.</p>
+    <div class="equation">1 u = 1/12 × mass of one carbon-12 atom</div>
+    <p>Using this standard, the approximate atomic masses of some elements are:</p>
+    <div class="equation">H = 1 u &nbsp; C = 12 u &nbsp; O = 16 u</div>
+  `,
+  visual: `
+    <div class="molecule">
+      <div class="ball" style="width:112px;height:112px;background:#10b981;">12 u</div>
+      <div class="arrow">→</div>
+      <div class="ball" style="width:60px;height:60px;background:#38bdf8;">1 u</div>
+    </div>
+    <div class="floating-label" style="bottom:8%;left:15%;">One-twelfth reference</div>
+  `,
+  caption: "One-twelfth of a carbon-12 atom's mass is 1 u.",
+  narration: "One unified atomic mass unit is exactly one-twelfth of the mass of one carbon-12 atom. This provides a common scale for comparing the masses of different atoms. For example, hydrogen has an approximate atomic mass of one u, carbon twelve u, and oxygen sixteen u."
+},
+{
+  topic: "Atomic mass",
+  title: "Why is chlorine's atomic mass about 35.5 u?",
+  body: `
+    <p>Some elements exist naturally as mixtures of isotopes.</p>
+    <p>Chlorine mainly contains atoms with mass numbers 35 and 37.</p>
+    <p>Its relative atomic mass is the weighted average of the masses of its naturally occurring isotopes.</p>
+    <div class="equation">(35 × 3 + 37 × 1) ÷ 4 = 35.5</div>
+    <p>This simplified example uses a 3:1 abundance ratio.</p>
+  `,
+  visual: `
+    <div class="molecule">
+      <div class="ball" style="background:#22c55e;">35</div>
+      <div class="ball" style="background:#22c55e;">35</div>
+      <div class="ball" style="background:#22c55e;">35</div>
+      <div class="ball" style="background:#38bdf8;">37</div>
+    </div>
+    <div class="floating-label" style="bottom:8%;left:12%;">Illustrative 3:1 mixture</div>
+  `,
+  caption: "The average mass can be a decimal even though isotope mass numbers are whole numbers.",
+  narration: "Chlorine has naturally occurring isotopes, mainly chlorine thirty-five and chlorine thirty-seven. Its relative atomic mass is a weighted average based on how abundant each isotope is. Therefore, the average is approximately thirty-five point five u. The small group shown here illustrates a three to one abundance ratio."
+},
+{
+  topic: "Molecules and atomicity",
+  title: "How can atoms exist?",
+  body: `
+    <p>Atoms of many elements do not usually exist independently. They join together to form molecules.</p>
+    <p>Some elements, such as helium, neon and argon, exist as individual atoms under ordinary conditions.</p>
+    <p>These are called <strong>monoatomic</strong> forms.</p>
+  `,
+  visual: `
+    <div class="molecule">
+      <div class="ball" style="background:#a78bfa;">He</div>
+      <div class="ball" style="background:#38bdf8;">Ne</div>
+      <div class="ball" style="background:#22c55e;">Ar</div>
+    </div>
+    <div class="floating-label" style="bottom:10%;left:12%;">Separate atoms</div>
+  `,
+  caption: "Helium, neon and argon are examples of monoatomic elements.",
+  narration: "Atoms can exist independently or combine with other atoms. Helium, neon and argon are examples of elements that exist as individual atoms under ordinary conditions. Such forms are called monoatomic, meaning each particle contains one atom."
+},
+{
+  topic: "Molecules and atomicity",
+  title: "Molecules made of two atoms",
+  body: `
+    <p>A molecule containing two atoms is called <strong>diatomic</strong>.</p>
+    <p>Examples include:</p>
+    <div class="equation">Hydrogen — H₂</div>
+    <div class="equation">Nitrogen — N₂</div>
+    <div class="equation">Oxygen — O₂</div>
+    <div class="equation">Chlorine — Cl₂</div>
+  `,
+  visual: `
+    <div class="molecule">
+      <div class="ball" style="background:#38bdf8;">H</div>
+      <div class="bond"></div>
+      <div class="ball" style="background:#38bdf8;">H</div>
+    </div>
+    <div class="molecule">
+      <div class="ball" style="background:#ef4444;">O</div>
+      <div class="bond"></div>
+      <div class="ball" style="background:#ef4444;">O</div>
+    </div>
+    <div class="floating-label" style="bottom:8%;left:15%;">Two atoms per molecule</div>
+  `,
+  caption: "Diatomic means two atoms in one molecule.",
+  narration: "A molecule containing two atoms is called diatomic. Hydrogen, nitrogen, oxygen and chlorine commonly exist as diatomic molecules. Their formulae are H two, N two, O two and Cl two. The small number written below the symbol tells us how many atoms of that element are present."
+},
+{
+  topic: "Molecules and atomicity",
+  title: "Four atoms and many atoms",
+  body: `
+    <p>A molecule containing four atoms is called <strong>tetra-atomic</strong>.</p>
+    <div class="equation">Phosphorus — P₄</div>
+    <p>A molecule containing more than four atoms is called <strong>polyatomic</strong>.</p>
+    <div class="equation">Sulphur — S₈</div>
+    <p><strong>Atomicity</strong> is the number of atoms present in one molecule of an element.</p>
+  `,
+  visual: `
+    <div class="molecule">
+      <div class="ball" style="background:#f59e0b;">P</div>
+      <div class="ball" style="background:#f59e0b;">P</div>
+      <div class="ball" style="background:#f59e0b;">P</div>
+      <div class="ball" style="background:#f59e0b;">P</div>
+    </div>
+    <div class="floating-label" style="top:8%;left:12%;">P₄ — four atoms</div>
+    <div class="floating-label" style="bottom:8%;right:8%;">S₈ — eight atoms</div>
+  `,
+  caption: "Atomicity counts atoms in one molecule of an element.",
+  narration: "Phosphorus commonly exists as P four, a molecule containing four atoms, so it is tetra-atomic. Sulphur commonly exists as S eight, which contains eight atoms and is polyatomic. Atomicity means the number of atoms present in one molecule of an element."
+},
+{
+  topic: "Molecules and compounds",
+  title: "Molecules of elements and compounds",
+  body: `
+    <p>A molecule of an element contains atoms of the same element.</p>
+    <div class="equation">H₂, O₂, N₂</div>
+    <p>A molecule of a compound contains atoms of different elements chemically combined in a fixed ratio.</p>
+    <div class="equation">H₂O — water</div>
+    <div class="equation">NH₃ — ammonia</div>
+    <div class="equation">CO₂ — carbon dioxide</div>
+  `,
+  visual: `
+    <div class="molecule">
+      <div class="ball" style="background:#38bdf8;">H</div>
+      <div class="bond"></div>
+      <div class="ball" style="background:#38bdf8;">H</div>
+    </div>
+    <div class="molecule">
+      <div class="ball" style="background:#38bdf8;">H</div>
+      <div class="bond"></div>
+      <div class="ball" style="background:#ef4444;">O</div>
+      <div class="bond"></div>
+      <div class="ball" style="background:#38bdf8;">H</div>
+    </div>
+    <div class="floating-label" style="bottom:8%;left:10%;">Element → Compound</div>
+  `,
+  caption: "Same-element atoms form molecules of elements; different elements can form compound molecules.",
+  narration: "Molecules of elements contain atoms of the same element, such as hydrogen H two. Molecules of compounds contain atoms of different elements chemically combined in a fixed ratio. Water contains hydrogen and oxygen, ammonia contains nitrogen and hydrogen, and carbon dioxide contains carbon and oxygen."
+},
+{
+  topic: "Ions",
+  title: "What is an ion?",
+  body: `
+    <p>An <strong>ion</strong> is an atom or group of atoms carrying an electric charge.</p>
+    <p>An atom that loses electrons becomes positively charged.</p>
+    <div class="equation">Na → Na⁺ + e⁻</div>
+    <p>An atom that gains electrons becomes negatively charged.</p>
+    <div class="equation">Cl + e⁻ → Cl⁻</div>
+  `,
+  visual: `
+    <div class="molecule">
+      <div class="ball" style="background:#f97316;">Na</div>
+      <div class="arrow">→</div>
+      <div class="ball" style="background:#f97316;">Na⁺</div>
+      <div class="ball" style="background:#38bdf8;">Cl⁻</div>
+    </div>
+    <div class="floating-label" style="bottom:8%;left:12%;">Electron transfer</div>
+  `,
+  caption: "Losing electrons forms a positive ion; gaining electrons forms a negative ion.",
+  narration: "An ion is an atom or group of atoms carrying an electric charge. When an atom loses one or more electrons, it becomes positively charged and is called a cation. When it gains electrons, it becomes negatively charged and is called an anion. Notice that the charge changes because electrons are transferred."
+},
+{
+  topic: "Ions",
+  title: "Cations and anions",
+  body: `
+    <p><strong>Cations</strong> are positively charged ions.</p>
+    <div class="equation">Na⁺, Ca²⁺, Al³⁺, NH₄⁺</div>
+    <p><strong>Anions</strong> are negatively charged ions.</p>
+    <div class="equation">Cl⁻, O²⁻, S²⁻, OH⁻</div>
+    <p>The number written as a superscript tells us the magnitude of the charge.</p>
+  `,
+  visual: `
+    <div class="molecule">
+      <div class="ball" style="background:#f97316;">+</div>
+      <div class="ball" style="background:#f97316;">2+</div>
+      <div class="ball" style="background:#38bdf8;">−</div>
+      <div class="ball" style="background:#38bdf8;">2−</div>
+    </div>
+    <div class="floating-label" style="top:8%;left:12%;">Positive and negative charges</div>
+  `,
+  caption: "Cation = positive; anion = negative.",
+  narration: "Positively charged ions are called cations. Examples include sodium ion, calcium ion, aluminium ion and ammonium ion. Negatively charged ions are called anions. Examples include chloride, oxide, sulphide and hydroxide ions. The superscript tells us the charge on each ion."
+},
+{
+  topic: "Ions",
+  title: "Polyatomic ions",
+  body: `
+    <p>A charged group of two or more atoms acting as one unit is called a <strong>polyatomic ion</strong>.</p>
+    <div class="equation">Ammonium — NH₄⁺</div>
+    <div class="equation">Hydroxide — OH⁻</div>
+    <div class="equation">Nitrate — NO₃⁻</div>
+    <div class="equation">Sulphate — SO₄²⁻</div>
+    <div class="equation">Carbonate — CO₃²⁻</div>
+    <div class="equation">Phosphate — PO₄³⁻</div>
+  `,
+  visual: `
+    <div class="molecule">
+      <div class="ball" style="background:#a78bfa;">N</div>
+      <div class="ball" style="background:#38bdf8;">H</div>
+      <div class="ball" style="background:#38bdf8;">H</div>
+      <div class="ball" style="background:#38bdf8;">H</div>
+      <div class="ball" style="background:#38bdf8;">H</div>
+    </div>
+    <div class="floating-label" style="bottom:8%;left:12%;">NH₄⁺ — one charged group</div>
+  `,
+  caption: "A polyatomic ion has several atoms but carries an overall charge.",
+  narration: "Some ions contain more than one atom. These are called polyatomic ions. The atoms in the group stay together and the whole group carries an overall charge. Important examples include ammonium, hydroxide, nitrate, sulphate, carbonate and phosphate. Learn both their formulae and their charges."
+},
+{
+  topic: "Valency",
+  title: "What is valency?",
+  body: `
+    <p><strong>Valency</strong> is the combining capacity of an atom or ion.</p>
+    <p>It helps us understand how many atoms or ions combine to form a compound.</p>
+    <div class="equation">Na — 1 &nbsp; Mg — 2 &nbsp; Al — 3</div>
+    <div class="equation">Cl — 1 &nbsp; O — 2</div>
+    <p>For simple ions, the magnitude of the ionic charge often indicates the valency.</p>
+  `,
+  visual: `
+    <div class="molecule">
+      <div class="ball" style="background:#f97316;">Na</div>
+      <div class="ball" style="background:#22c55e;">Mg</div>
+      <div class="ball" style="background:#a78bfa;">Al</div>
+    </div>
+    <div class="floating-label" style="bottom:8%;left:12%;">Combining capacities: 1, 2, 3</div>
+  `,
+  caption: "Valency tells us the combining capacity.",
+  narration: "Valency means the combining capacity of an atom or ion. It helps us work out the formula of a compound. Sodium has valency one, magnesium two and aluminium three. Chlorine has valency one and oxygen has valency two. For simple ions, the magnitude of the charge often indicates the valency."
+},
+{
+  topic: "Valency",
+  title: "Why can an element have variable valency?",
+  body: `
+    <p>Some elements can show more than one valency in different compounds.</p>
+    <p>For example, iron can show valencies two and three.</p>
+    <div class="equation">Iron(II) — Fe²⁺</div>
+    <div class="equation">Iron(III) — Fe³⁺</div>
+    <p>The Roman numeral in the name indicates the charge or oxidation state in that compound.</p>
+  `,
+  visual: `
+    <div class="molecule">
+      <div class="ball" style="background:#f97316;">Fe²⁺</div>
+      <div class="arrow">↔</div>
+      <div class="ball" style="background:#a78bfa;">Fe³⁺</div>
+    </div>
+    <div class="floating-label" style="bottom:8%;left:12%;">Two possible charges</div>
+  `,
+  caption: "Some elements show more than one combining capacity.",
+  narration: "Some elements show variable valency. Iron is an example. It can form iron two plus ions and iron three plus ions. The names iron two and iron three use Roman numerals to distinguish the charge in the compound being discussed."
+},
+{
+  topic: "Chemical formulae",
+  title: "What does a chemical formula tell us?",
+  body: `
+    <p>A chemical formula represents the composition of a substance using symbols and numbers.</p>
+    <p>For example, water is H₂O.</p>
+    <p>It tells us that one water molecule contains two hydrogen atoms and one oxygen atom.</p>
+    <p>The small number written below a symbol is called a <strong>subscript</strong>.</p>
+  `,
+  visual: `
+    <div class="molecule">
+      <div class="ball" style="background:#38bdf8;">H</div>
+      <div class="ball" style="background:#ef4444;">O</div>
+      <div class="ball" style="background:#38bdf8;">H</div>
+    </div>
+    <div class="floating-label" style="bottom:8%;left:12%;">H₂O = 2 H + 1 O</div>
+  `,
+  caption: "Subscripts show how many atoms of each element are present.",
+  narration: "A chemical formula represents the composition of a substance using element symbols and numbers. Water is H two O. This means that one water molecule contains two hydrogen atoms and one oxygen atom. The small number written below and to the right of a symbol is called a subscript."
+},
+{
+  topic: "Chemical formulae",
+  title: "Writing formulae: the charge-balance idea",
+  body: `
+    <p>A compound must have an overall electrical charge of zero.</p>
+    <p>For magnesium chloride:</p>
+    <div class="equation">Mg²⁺ &nbsp; and &nbsp; Cl⁻</div>
+    <p>One magnesium ion needs two chloride ions to balance its charge.</p>
+    <div class="equation">MgCl₂</div>
+    <p>The total positive and negative charges balance: +2 and −2.</p>
+  `,
+  visual: `
+    <div class="molecule">
+      <div class="ball" style="background:#22c55e;">Cl⁻</div>
+      <div class="ball" style="background:#f97316;">Mg²⁺</div>
+      <div class="ball" style="background:#22c55e;">Cl⁻</div>
+    </div>
+    <div class="floating-label" style="bottom:8%;left:12%;">+2 balanced by two −1 ions</div>
+  `,
+  caption: "The total positive charge must equal the total negative charge.",
+  narration: "When writing a chemical formula, the total positive and negative charges must balance. Magnesium forms a two plus ion, while chloride has a one minus charge. Therefore, two chloride ions are needed for every magnesium ion. The formula is MgCl two."
+},
+{
+  topic: "Chemical formulae",
+  title: "The criss-cross method",
+  body: `
+    <p>The criss-cross method can help us write formulae using ion valencies.</p>
+    <p>For aluminium oxide:</p>
+    <div class="equation">Al³⁺ &nbsp; and &nbsp; O²⁻</div>
+    <p>Cross the valency numbers to become subscripts:</p>
+    <div class="equation">Al₂O₃</div>
+    <p>Check the charges: two aluminium ions give +6, and three oxide ions give −6.</p>
+  `,
+  visual: `
+    <div class="molecule">
+      <div class="ball" style="background:#a78bfa;">Al³⁺</div>
+      <div class="arrow">→</div>
+      <div class="ball" style="background:#a78bfa;">Al₂</div>
+      <div class="ball" style="background:#ef4444;">O₃</div>
+    </div>
+    <div class="floating-label" style="bottom:8%;left:12%;">Cross the valency numbers</div>
+  `,
+  caption: "Al³⁺ and O²⁻ combine in a 2:3 ratio to form Al₂O₃.",
+  narration: "The criss-cross method is a shortcut for writing formulae. Aluminium has valency three and oxide has valency two. Cross the numbers to obtain aluminium two and oxygen three, giving Al two O three. Always check that the total positive and negative charges balance."
+},
+{
+  topic: "Chemical formulae",
+  title: "When should we use brackets?",
+  body: `
+    <p>Use brackets when more than one copy of a polyatomic ion is needed in a formula.</p>
+    <p>For calcium hydroxide:</p>
+    <div class="equation">Ca²⁺ + 2OH⁻ → Ca(OH)₂</div>
+    <p>The subscript outside the brackets applies to the entire group inside them.</p>
+    <p>One Ca(OH)₂ unit contains one calcium, two oxygen and two hydrogen atoms.</p>
+  `,
+  visual: `
+    <div class="molecule">
+      <div class="ball" style="background:#22c55e;">Ca²⁺</div>
+      <div class="ball" style="background:#38bdf8;">OH⁻</div>
+      <div class="ball" style="background:#38bdf8;">OH⁻</div>
+    </div>
+    <div class="floating-label" style="bottom:8%;left:12%;">Two complete hydroxide groups</div>
+  `,
+  caption: "Brackets keep a polyatomic ion together when it appears more than once.",
+  narration: "Brackets are used when more than one copy of a polyatomic ion is needed. Calcium has a two plus charge and hydroxide has a one minus charge. Two hydroxide ions are required, so the formula is Ca open bracket OH close bracket two. The subscript two applies to both atoms inside the brackets."
+},
+{
+  topic: "Chemical formulae",
+  title: "Practise: common formulae",
+  body: `
+    <p>Use the ion charges or valencies to write these formulae:</p>
+    <div class="equation">Sodium oxide — Na₂O</div>
+    <div class="equation">Aluminium chloride — AlCl₃</div>
+    <div class="equation">Sodium sulphide — Na₂S</div>
+    <div class="equation">Magnesium hydroxide — Mg(OH)₂</div>
+    <div class="equation">Potassium sulphate — K₂SO₄</div>
+  `,
+  visual: `
+    <div class="molecule">
+      <div class="ball" style="background:#f97316;">Na₂O</div>
+      <div class="ball" style="background:#a78bfa;">AlCl₃</div>
+      <div class="ball" style="background:#22c55e;">K₂SO₄</div>
+    </div>
+    <div class="floating-label" style="bottom:8%;left:12%;">Symbols + balanced charges</div>
+  `,
+  caption: "Practise the charge balance before memorising the final formula.",
+  narration: "Let's practise some common formulae. Sodium oxide is Na two O. Aluminium chloride is AlCl three. Sodium sulphide is Na two S. Magnesium hydroxide is Mg open bracket OH close bracket two. Potassium sulphate is K two SO four. Try to understand the charge balance behind each formula."
+},
+{
+  topic: "Chemical formulae",
+  title: "More formula practice",
+  body: `
+    <p>Here are a few more important examples:</p>
+    <div class="equation">Calcium carbonate — CaCO₃</div>
+    <div class="equation">Sodium phosphate — Na₃PO₄</div>
+    <div class="equation">Aluminium sulphate — Al₂(SO₄)₃</div>
+    <p>Notice that brackets are needed when a polyatomic ion appears more than once.</p>
+    <p>A compound formed from two different elements is called a <strong>binary compound</strong>.</p>
+  `,
+  visual: `
+    <div class="molecule">
+      <div class="ball" style="background:#22c55e;">CaCO₃</div>
+      <div class="ball" style="background:#a78bfa;">Na₃PO₄</div>
+      <div class="ball" style="background:#38bdf8;">Al₂(SO₄)₃</div>
+    </div>
+    <div class="floating-label" style="bottom:8%;left:12%;">Check brackets and subscripts</div>
+  `,
+  caption: "A binary compound contains two different elements.",
+  narration: "Some more formulae are calcium carbonate, CaCO three; sodium phosphate, Na three PO four; and aluminium sulphate, Al two open bracket SO four close bracket three. In aluminium sulphate, the sulphate ion appears three times, so brackets are needed. A compound formed from two different elements is called a binary compound."
+},
+
+
+{
+  topic: "Molecular mass",
+  title: "What is molecular mass?",
+  body: `
+    <p><strong>Molecular mass</strong> is the sum of the atomic masses of all atoms present in one molecule.</p>
+    <p>For water, H₂O:</p>
+    <div class="equation">2 × 1 + 16 = 18 u</div>
+    <p>For carbon dioxide, CO₂:</p>
+    <div class="equation">12 + 2 × 16 = 44 u</div>
+  `,
+  visual: `
+    <div class="molecule">
+      <div class="ball" style="background:#38bdf8;">H</div>
+      <div class="ball" style="background:#ef4444;">O</div>
+      <div class="ball" style="background:#38bdf8;">H</div>
+    </div>
+    <div class="floating-label" style="bottom:8%;left:12%;">Water = 18 u</div>
+  `,
+  caption: "Add the atomic masses of every atom in the molecule.",
+  narration: "Molecular mass is the sum of the atomic masses of all the atoms present in one molecule. For water, H two O, add two times one for hydrogen and sixteen for oxygen. The molecular mass is eighteen u. For carbon dioxide, add twelve and two times sixteen to get forty-four u."
+},
+{
+  topic: "Molecular mass",
+  title: "Calculate a molecular mass step by step",
+  body: `
+    <p>Let's calculate the molecular mass of sulphuric acid, H₂SO₄.</p>
+    <p>Atomic masses: H = 1 u, S = 32 u and O = 16 u.</p>
+    <div class="equation">2(1) + 1(32) + 4(16)</div>
+    <div class="equation">= 2 + 32 + 64</div>
+    <div class="equation">= 98 u</div>
+  `,
+  visual: `
+    <div class="molecule">
+      <div class="ball" style="background:#38bdf8;">H₂</div>
+      <div class="ball" style="background:#f59e0b;">S</div>
+      <div class="ball" style="background:#ef4444;">O₄</div>
+    </div>
+    <div class="floating-label" style="bottom:8%;left:12%;">H₂SO₄ = 98 u</div>
+  `,
+  caption: "Multiply each atomic mass by its subscript, then add.",
+  narration: "Let's calculate the molecular mass of sulphuric acid, H two S O four. There are two hydrogen atoms, one sulphur atom and four oxygen atoms. Using their atomic masses, we calculate two times one, plus thirty-two, plus four times sixteen. The total is ninety-eight u."
+},
+{
+  topic: "Formula unit mass",
+  title: "What is formula unit mass?",
+  body: `
+    <p>Ionic compounds are made of positive and negative ions arranged in a repeating structure.</p>
+    <p>They are represented by a <strong>formula unit</strong>, which shows the simplest whole-number ratio of ions.</p>
+    <p><strong>Formula unit mass</strong> is the sum of the atomic masses of all atoms represented in the formula unit.</p>
+    <p>For NaCl:</p>
+    <div class="equation">23 + 35.5 = 58.5 u</div>
+  `,
+  visual: `
+    <div class="molecule">
+      <div class="ball" style="background:#f97316;">Na⁺</div>
+      <div class="ball" style="background:#22c55e;">Cl⁻</div>
+      <div class="ball" style="background:#f97316;">Na⁺</div>
+      <div class="ball" style="background:#22c55e;">Cl⁻</div>
+    </div>
+    <div class="floating-label" style="bottom:8%;left:12%;">Repeating ionic arrangement</div>
+  `,
+  caption: "Ionic compounds are described using formula unit mass.",
+  narration: "Ionic compounds consist of positive and negative ions arranged in a repeating structure. Their formula represents the simplest whole-number ratio of ions. The formula unit mass is the sum of the atomic masses represented in that formula. For sodium chloride, add twenty-three and thirty-five point five to get fifty-eight point five u."
+},
+{
+  topic: "Formula unit mass",
+  title: "Molecular mass or formula unit mass?",
+  body: `
+    <p>Use <strong>molecular mass</strong> for substances made of molecules.</p>
+    <div class="equation">H₂O = 18 u</div>
+    <div class="equation">CO₂ = 44 u</div>
+    <p>Use <strong>formula unit mass</strong> for ionic compounds.</p>
+    <div class="equation">NaCl = 58.5 u</div>
+    <div class="equation">CaCl₂ = 40 + 2(35.5) = 111 u</div>
+    <p>Do not describe an ionic lattice as a collection of separate molecules.</p>
+  `,
+  visual: `
+    <div class="molecule">
+      <div class="ball" style="background:#38bdf8;">H₂O</div>
+      <div class="ball" style="background:#f97316;">NaCl</div>
+    </div>
+    <div class="floating-label" style="bottom:8%;left:12%;">Molecules vs ionic formula units</div>
+  `,
+  caption: "Choose the correct mass term for the type of substance.",
+  narration: "Molecular mass is used for substances made of molecules, such as water and carbon dioxide. Formula unit mass is used for ionic compounds, such as sodium chloride and calcium chloride. Remember that ionic compounds form repeating arrangements of ions rather than separate molecules."
+},
+{
+  topic: "The mole concept",
+  title: "Why do we need the mole?",
+  body: `
+    <p>Atoms, molecules and ions are extremely small and exist in enormous numbers.</p>
+    <p>Counting them individually is impractical.</p>
+    <p>Chemists use a counting unit called the <strong>mole</strong>, just as we use a dozen to mean twelve objects.</p>
+    <div class="equation">1 dozen = 12 objects</div>
+    <div class="equation">1 mole = 6.022 × 10²³ entities</div>
+  `,
+  visual: `
+    <div class="molecule">
+      <div class="ball" style="background:#a78bfa;">1</div>
+      <div class="ball" style="background:#a78bfa;">2</div>
+      <div class="ball" style="background:#a78bfa;">3</div>
+    </div>
+    <div class="floating-label" style="top:8%;left:10%;">Small counting example</div>
+    <div class="floating-label" style="bottom:8%;right:8%;">A mole counts particles</div>
+  `,
+  caption: "A mole is a fixed number of specified entities.",
+  narration: "Atoms and molecules are too small and too numerous to count one by one. Chemists therefore use a counting unit called the mole. A dozen means twelve objects. In the same way, one mole means six point zero two two times ten to the power twenty-three specified entities."
+},
+{
+  topic: "The mole concept",
+  title: "Avogadro constant",
+  body: `
+    <p>The number of entities in one mole is called the <strong>Avogadro constant</strong>.</p>
+    <div class="equation">Nₐ = 6.022 × 10²³ mol⁻¹</div>
+    <p>The entity must always be specified.</p>
+    <p>One mole can mean:</p>
+    <ul>
+      <li>6.022 × 10²³ atoms</li>
+      <li>6.022 × 10²³ molecules</li>
+      <li>6.022 × 10²³ ions</li>
+      <li>6.022 × 10²³ formula units</li>
+    </ul>
+  `,
+  visual: `
+    <div class="molecule">
+      <div class="ball" style="background:#22c55e;">Atoms</div>
+      <div class="ball" style="background:#38bdf8;">Molecules</div>
+      <div class="ball" style="background:#f97316;">Ions</div>
+    </div>
+    <div class="floating-label" style="bottom:8%;left:12%;">Same counting number, different entities</div>
+  `,
+  caption: "Always state what the mole is counting.",
+  narration: "The number of entities in one mole is called the Avogadro constant. Its value is six point zero two two times ten to the power twenty-three per mole. A mole may count atoms, molecules, ions or formula units. Always identify which type of entity is being counted."
+},
+{
+  topic: "The mole concept",
+  title: "Molar mass: connecting mass and moles",
+  body: `
+    <p>The mass of one mole of a substance is called its <strong>molar mass</strong>.</p>
+    <p>Its usual unit is grams per mole.</p>
+    <div class="equation">Carbon atoms: 12 g mol⁻¹</div>
+    <div class="equation">Oxygen molecules (O₂): 32 g mol⁻¹</div>
+    <div class="equation">Water molecules (H₂O): 18 g mol⁻¹</div>
+    <p>The numerical value of molar mass in g mol⁻¹ matches the molecular or formula unit mass in u.</p>
+  `,
+  visual: `
+    <div class="molecule">
+      <div class="ball" style="background:#64748b;">12 g</div>
+      <div class="ball" style="background:#ef4444;">32 g</div>
+      <div class="ball" style="background:#38bdf8;">18 g</div>
+    </div>
+    <div class="floating-label" style="bottom:8%;left:12%;">Mass of one mole</div>
+  `,
+  caption: "Molar mass connects the mass of a sample with the amount of substance.",
+  narration: "The mass of one mole of a substance is called its molar mass. It is usually measured in grams per mole. One mole of carbon atoms has a mass of twelve grams. One mole of oxygen molecules has a mass of thirty-two grams, and one mole of water molecules has a mass of eighteen grams."
+},
+{
+  topic: "Mole calculations",
+  title: "The most useful mole formula",
+  body: `
+    <p>To calculate the number of moles from a given mass, use:</p>
+    <div class="equation">Number of moles = Given mass ÷ Molar mass</div>
+    <div class="equation">n = m / M</div>
+    <p>Where:</p>
+    <ul>
+      <li>n = number of moles</li>
+      <li>m = given mass in grams</li>
+      <li>M = molar mass in grams per mole</li>
+    </ul>
+  `,
+  visual: `
+    <div class="molecule">
+      <div class="ball" style="background:#38bdf8;">Mass</div>
+      <div class="arrow">÷</div>
+      <div class="ball" style="background:#f59e0b;">Molar mass</div>
+      <div class="arrow">→</div>
+      <div class="ball" style="background:#22c55e;">Moles</div>
+    </div>
+    <div class="floating-label" style="bottom:8%;left:12%;">n = m / M</div>
+  `,
+  caption: "Divide the given mass by the molar mass.",
+  narration: "The most useful formula for finding moles is n equals m divided by capital M. Here, n is the number of moles, m is the given mass in grams, and capital M is the molar mass in grams per mole. Always check that the mass and molar mass use compatible units."
+},
+{
+  topic: "Mole calculations",
+  title: "Finding mass from moles",
+  body: `
+    <p>If the number of moles is known, rearrange the formula:</p>
+    <div class="equation">m = n × M</div>
+    <p>Example: Find the mass of 2 moles of water.</p>
+    <p>Molar mass of water = 18 g mol⁻¹.</p>
+    <div class="equation">m = 2 × 18 = 36 g</div>
+  `,
+  visual: `
+    <div class="molecule">
+      <div class="ball" style="background:#22c55e;">2 mol</div>
+      <div class="arrow">×</div>
+      <div class="ball" style="background:#38bdf8;">18 g/mol</div>
+      <div class="arrow">→</div>
+      <div class="ball" style="background:#f59e0b;">36 g</div>
+    </div>
+    <div class="floating-label" style="bottom:8%;left:12%;">Mass = moles × molar mass</div>
+  `,
+  caption: "Multiply moles by molar mass to find mass.",
+  narration: "To find mass from moles, use mass equals number of moles multiplied by molar mass. For two moles of water, multiply two by eighteen grams per mole. The answer is thirty-six grams."
+},
+{
+  topic: "Mole calculations",
+  title: "Finding the number of particles",
+  body: `
+    <p>To find the number of entities in a sample:</p>
+    <div class="equation">N = n × Nₐ</div>
+    <p>Example: How many molecules are present in 2 moles of water?</p>
+    <div class="equation">N = 2 × 6.022 × 10²³</div>
+    <div class="equation">N = 1.2044 × 10²⁴ molecules</div>
+  `,
+  visual: `
+    <div class="molecule">
+      <div class="ball" style="background:#38bdf8;">2 mol</div>
+      <div class="arrow">×</div>
+      <div class="ball" style="background:#a78bfa;">Nₐ</div>
+      <div class="arrow">→</div>
+      <div class="ball" style="background:#22c55e;">Particles</div>
+    </div>
+    <div class="floating-label" style="bottom:8%;left:12%;">N = n × Nₐ</div>
+  `,
+  caption: "Multiply moles by Avogadro constant to count entities.",
+  narration: "To calculate the number of entities, multiply the number of moles by the Avogadro constant. For two moles of water, multiply two by six point zero two two times ten to the power twenty-three. This gives one point two zero four four times ten to the power twenty-four water molecules."
+},
+{
+  topic: "Mole calculations",
+  title: "Finding moles from a particle count",
+  body: `
+    <p>Sometimes the number of particles is given instead of mass.</p>
+    <p>Use the reverse relationship:</p>
+    <div class="equation">n = N ÷ Nₐ</div>
+    <p>Example: Find the moles represented by 3.011 × 10²³ atoms.</p>
+    <div class="equation">n = (3.011 × 10²³) ÷ (6.022 × 10²³)</div>
+    <div class="equation">n = 0.5 mol</div>
+  `,
+  visual: `
+    <div class="molecule">
+      <div class="ball" style="background:#a78bfa;">N</div>
+      <div class="arrow">÷</div>
+      <div class="ball" style="background:#22c55e;">Nₐ</div>
+      <div class="arrow">→</div>
+      <div class="ball" style="background:#38bdf8;">Moles</div>
+    </div>
+    <div class="floating-label" style="bottom:8%;left:12%;">n = N / Nₐ</div>
+  `,
+  caption: "Divide the particle count by Avogadro constant.",
+  narration: "If the number of particles is given, divide it by the Avogadro constant to find the number of moles. For three point zero one one times ten to the power twenty-three atoms, divide by six point zero two two times ten to the power twenty-three. The answer is zero point five mole."
+},
+{
+  topic: "Mole calculations",
+  title: "Worked example: 44 grams of carbon dioxide",
+  body: `
+    <p>Find the number of moles and molecules in 44 g of CO₂.</p>
+    <p>Molar mass of CO₂ = 44 g mol⁻¹.</p>
+    <div class="equation">n = 44 ÷ 44 = 1 mol</div>
+    <div class="equation">N = 1 × 6.022 × 10²³</div>
+    <p><strong>Answer:</strong> 1 mole and 6.022 × 10²³ molecules.</p>
+  `,
+  visual: `
+    <div class="molecule">
+      <div class="ball" style="background:#ef4444;">O</div>
+      <div class="ball" style="background:#64748b;">C</div>
+      <div class="ball" style="background:#ef4444;">O</div>
+    </div>
+    <div class="floating-label" style="bottom:8%;left:12%;">44 g CO₂ = 1 mol</div>
+  `,
+  caption: "A mass equal to the molar mass represents one mole.",
+  narration: "Let's solve a complete example. Find the number of moles and molecules in forty-four grams of carbon dioxide. Its molar mass is forty-four grams per mole. Divide forty-four by forty-four to get one mole. One mole contains six point zero two two times ten to the power twenty-three molecules."
+},
+{
+  topic: "Mole calculations",
+  title: "Worked example: 8 grams of oxygen",
+  body: `
+    <p>Find the number of molecules in 8 g of oxygen gas, O₂.</p>
+    <p>Molar mass of O₂ = 32 g mol⁻¹.</p>
+    <div class="equation">n = 8 ÷ 32 = 0.25 mol</div>
+    <div class="equation">N = 0.25 × 6.022 × 10²³</div>
+    <div class="equation">N = 1.5055 × 10²³ molecules</div>
+  `,
+  visual: `
+    <div class="molecule">
+      <div class="ball" style="background:#ef4444;">O</div>
+      <div class="bond"></div>
+      <div class="ball" style="background:#ef4444;">O</div>
+    </div>
+    <div class="floating-label" style="bottom:8%;left:12%;">8 g O₂ = 0.25 mol</div>
+  `,
+  caption: "Remember that oxygen gas is O₂, not O.",
+  narration: "Find the number of molecules in eight grams of oxygen gas. Oxygen gas exists as O two, so its molar mass is thirty-two grams per mole. Eight divided by thirty-two gives zero point two five mole. Multiply by the Avogadro constant to get one point five zero five five times ten to the power twenty-three molecules."
+},
+{
+  topic: "Mole calculations",
+  title: "Worked example: oxygen atoms versus oxygen molecules",
+  body: `
+    <p>Be careful: one mole of oxygen atoms is not the same mass as one mole of oxygen molecules.</p>
+    <div class="equation">1 mol O atoms = 16 g</div>
+    <div class="equation">1 mol O₂ molecules = 32 g</div>
+    <p>Therefore, the mass of 0.5 mol oxygen atoms is:</p>
+    <div class="equation">m = 0.5 × 16 = 8 g</div>
+  `,
+  visual: `
+    <div class="molecule">
+      <div class="ball" style="background:#ef4444;">O</div>
+      <div class="ball" style="background:#ef4444;">O₂</div>
+    </div>
+    <div class="floating-label" style="bottom:8%;left:12%;">Different entities, different molar masses</div>
+  `,
+  caption: "Always distinguish O atoms from O₂ molecules.",
+  narration: "A common mistake is confusing oxygen atoms with oxygen molecules. One mole of oxygen atoms has a mass of sixteen grams, while one mole of oxygen molecules has a mass of thirty-two grams. Therefore, zero point five mole of oxygen atoms has a mass of eight grams."
+},
+{
+  topic: "Percentage composition",
+  title: "What is percentage composition?",
+  body: `
+    <p>Percentage composition tells us the percentage by mass of each element in a compound.</p>
+    <div class="equation">Percentage by mass = (Mass of element in compound ÷ Molar mass of compound) × 100</div>
+    <p>For water, H₂O, the molar mass is 18 g mol⁻¹.</p>
+    <p>Hydrogen contributes 2 g and oxygen contributes 16 g.</p>
+  `,
+  visual: `
+    <div class="molecule">
+      <div class="ball" style="background:#38bdf8;">2 g H</div>
+      <div class="ball" style="background:#ef4444;">16 g O</div>
+    </div>
+    <div class="floating-label" style="bottom:8%;left:12%;">Total mass = 18 g</div>
+  `,
+  caption: "Compare each element's mass with the total molar mass.",
+  narration: "Percentage composition tells us the percentage by mass contributed by each element in a compound. We divide the mass of the element present in one mole of the compound by the total molar mass, then multiply by one hundred. Let's use water as an example."
+},
+{
+  topic: "Percentage composition",
+  title: "Calculate percentage composition of water",
+  body: `
+    <p>Molar mass of H₂O = 18 g mol⁻¹.</p>
+    <p>Mass of hydrogen = 2 g.</p>
+    <p>Mass of oxygen = 16 g.</p>
+    <div class="equation">% H = (2 ÷ 18) × 100 ≈ 11.11%</div>
+    <div class="equation">% O = (16 ÷ 18) × 100 ≈ 88.89%</div>
+    <p>The percentages add up to approximately 100%.</p>
+  `,
+  visual: `
+    <div class="molecule">
+      <div class="ball" style="background:#38bdf8;">11.11%</div>
+      <div class="ball" style="background:#ef4444;">88.89%</div>
+    </div>
+    <div class="floating-label" style="bottom:8%;left:12%;">Hydrogen + oxygen = 100%</div>
+  `,
+  caption: "The percentages of all elements in a pure compound total 100%.",
+  narration: "For water, hydrogen contributes two grams out of eighteen grams, so its percentage is about eleven point eleven percent. Oxygen contributes sixteen grams out of eighteen grams, giving about eighty-eight point eighty-nine percent. Together, the percentages total one hundred percent."
+},
+{
+  topic: "Revision and recap",
+  title: "The chapter's big ideas",
+  body: `
+    <p>Let's connect the major ideas:</p>
+    <ul>
+      <li>Laws of chemical combination explain fixed mass relationships.</li>
+      <li>Dalton's theory explains matter in terms of atoms.</li>
+      <li>Atoms combine to form molecules and compounds.</li>
+      <li>Ions and valency help us write chemical formulae.</li>
+      <li>Molecular mass and formula unit mass describe relative particle masses.</li>
+      <li>The mole connects mass with the number of entities.</li>
+    </ul>
+  `,
+  visual: `
+    <div class="molecule">
+      <div class="ball" style="background:#a78bfa;">Atoms</div>
+      <div class="arrow">→</div>
+      <div class="ball" style="background:#38bdf8;">Molecules</div>
+      <div class="arrow">→</div>
+      <div class="ball" style="background:#22c55e;">Moles</div>
+    </div>
+    <div class="floating-label" style="bottom:8%;left:12%;">One connected chapter</div>
+  `,
+  caption: "Each concept builds on the previous one.",
+  narration: "We have now connected the main ideas of the chapter. The laws of chemical combination describe mass relationships. Dalton's theory explains matter in terms of atoms. Atoms combine to form molecules and compounds. Ions and valency help us write formulae. Finally, the mole connects the mass of a sample with the number of particles."
+},
+{
+  topic: "Revision and recap",
+  title: "Formula sheet: remember these",
+  body: `
+    <div class="equation">1 u = 1/12 mass of one carbon-12 atom</div>
+    <div class="equation">Nₐ = 6.022 × 10²³ mol⁻¹</div>
+    <div class="equation">n = m / M</div>
+    <div class="equation">m = n × M</div>
+    <div class="equation">N = n × Nₐ</div>
+    <div class="equation">n = N / Nₐ</div>
+    <div class="equation">% by mass = (Element mass / Compound mass) × 100</div>
+  `,
+  visual: `
+    <div class="molecule">
+      <div class="ball" style="background:#a78bfa;">n</div>
+      <div class="ball" style="background:#38bdf8;">m</div>
+      <div class="ball" style="background:#22c55e;">N</div>
+    </div>
+
+
+    <div class="floating-label" style="bottom:8%;left:12%;">Your essential formula toolkit</div>
+  `,
+  caption: "Revise the meaning of every symbol, not just the equations.",
+  narration: "Here is the essential formula sheet. One atomic mass unit is one-twelfth the mass of a carbon-twelve atom. The Avogadro constant is six point zero two two times ten to the power twenty-three per mole. Moles equal mass divided by molar mass. Mass equals moles multiplied by molar mass. The number of entities equals moles multiplied by Avogadro constant. Moles can also be found by dividing the number of entities by Avogadro constant. Finally, percentage by mass is the mass of an element divided by the mass of the compound, multiplied by one hundred."
+},
+{
+  topic: "Revision and recap",
+  title: "Final challenge: think like a chemist",
+  body: `
+    <p>Before finishing, check that you can:</p>
+    <ul>
+      <li>State both laws of chemical combination.</li>
+      <li>Explain Dalton's atomic theory and its limitations in light of modern discoveries.</li>
+      <li>Write symbols, formulae and ionic charges correctly.</li>
+      <li>Calculate molecular mass and formula unit mass.</li>
+      <li>Solve mole and particle-number problems.</li>
+      <li>Calculate percentage composition by mass.</li>
+    </ul>
+    <p><strong>Keep practising the numerical questions and formula writing.</strong></p>
+  `,
+  visual: `
+    <div class="molecule">
+      <div class="ball" style="background:#a78bfa;">Think</div>
+      <div class="arrow">→</div>
+      <div class="ball" style="background:#38bdf8;">Apply</div>
+      <div class="arrow">→</div>
+      <div class="ball" style="background:#22c55e;">Master</div>
+    </div>
+    <div class="floating-label" style="bottom:8%;left:12%;">Atoms and Molecules — complete</div>
+  `,
+  caption: "Understanding plus practice builds confidence.",
+  narration: "You have reached the end of this lesson. Make sure you can explain both laws of chemical combination, describe Dalton's theory, write chemical formulae, calculate molecular and formula unit masses, solve mole problems and calculate percentage composition. Keep practising, and use the chapter questions to test your understanding."
+}
+];
+
+// Faithful spoken translations of all 51 English scene narrations.
+// Displayed lesson text remains English; only narration changes.
+const narrationTranslations = {
+  bn: [
+  "চলো, আজ একটা মজার सवाल দিয়ে শুরু করি।  যে জিনিসের ভর আছে এবং যা স্থান দখল করে, তাকে পদার্থ বলি—যেমন বই, জল, হাওয়া ও ধাতু। পদার্থ কী দিয়ে তৈরি? একে কি অনন্তকাল ছোট করা যায়, নাকি এর অতি ক্ষুদ্র গঠনকারী কণা আছে? এই প্রশ্ন থেকেই পরমাণুর প্রাথমিক ধারণার জন্ম।",
+  "দেখো, এখানে মূল কথাটা হলো—প্রাচীন ভারতীয় দার্শনিক কণাদ বলেছিলেন, পদার্থ অতি ক্ষুদ্র কণা দিয়ে গঠিত। বারবার ভাগ করলে এমন এক ক্ষুদ্র কণায় পৌঁছানো যায়, যাকে আর ভাগ করা যায় না—এই ধারণার সঙ্গে ‘পরমাণু’ বা Parmanu শব্দটি যুক্ত। এটি ছিল দার্শনিক ধারণা, আধুনিক রসায়নের পরীক্ষালব্ধ পরমাণু তত্ত্ব নয়।",
+  "এবার ব্যাপারটা একটু খেয়াল করো। প্রাচীন গ্রিক দার্শনিক ডেমোক্রিটাসও মনে করতেন পদার্থ ক্ষুদ্র কণা দিয়ে তৈরি। তিনি ‘অ্যাটোমস’ শব্দটি ব্যবহার করেন, যার অর্থ অবিভাজ্য। Parmanu ও atomos—দুই ধারণাই পদার্থের ক্ষুদ্র গঠনকারী কণার কথা বলে। তবে আধুনিক পরমাণু তত্ত্ব প্রতিষ্ঠার জন্য পরীক্ষার প্রমাণ ও নির্ভুল পরিমাপ দরকার হয়েছিল।",
+  "সহজভাবে বললে, রাসায়নিক বিক্রিয়ায় এক বা একাধিক প্রাথমিক পদার্থ বদলে নতুন পদার্থ তৈরি হয়। প্রাথমিক পদার্থকে শুরুতে নেওয়া পদার্থ এবং তৈরি হওয়া পদার্থকে তৈরি হওয়া পদার্থ বলা হয়। বিক্রিয়ার সময় পরমাণুগুলি নতুনভাবে সাজে। তখন প্রশ্ন ওঠে—পদার্থের ভর কি হারায়, বাড়ে, নাকি একই থাকে? অঁতোয়ান ল্যাভয়সিয়ে এই বিষয়টি পরীক্ষা করে একটি গুরুত্বপূর্ণ সূত্র প্রতিষ্ঠা করেন।",
+  "চলো, একটা উদাহরণ দিয়ে বুঝি। ল্যাভয়সিয়ে ভরের নিত্যতা সূত্র প্রতিষ্ঠা করেন। রাসায়নিক বিক্রিয়ায় ভর সৃষ্টি বা ধ্বংস হয় না। সব শুরুতে নেওয়া পদার্থের মোট ভর, সব তৈরি হওয়া পদার্থের মোট ভরের সমান। পরমাণুগুলি নতুনভাবে বিন্যস্ত হলেও মোট ভর একই থাকে। সঠিকভাবে তুলনা করতে হলে বিক্রিয়ায় অংশ নেওয়া সব পদার্থের ভর হিসাব করবে।",
+  "এখানে মনে রাখার বিষয় হলো, পাঠ্যবইয়ের পরীক্ষায় ফ্লাস্ক বন্ধ রাখা জরুরি কেন? বিক্রিয়ায় গ্যাস তৈরি হলে খোলা ফ্লাস্ক থেকে তা বাইরে চলে যেতে পারে। তখন ফ্লাস্কের অবশিষ্ট অংশের ভর মাপলে ভর কম মনে হতে পারে; কিন্তু ভর নষ্ট হয়নি, কিছু পদার্থ মাপা ব্যবস্থার বাইরে গেছে। কর্ক বা ছিপি পদার্থের প্রবেশ বা বেরিয়ে যাওয়া আটকায়, তাই সম্পূর্ণ ব্যবস্থার ভর আগে ও পরে তুলনা করা যায়।",
+  "আচ্ছা, এবার পরের ধাপে যাই। সংখ্যাগুলি দেখি। শুরুতে নেওয়া পদার্থের ভর ৫.৩ গ্রাম ও ৬ গ্রাম; মোট ১১.৩ গ্রাম। তৈরি হওয়া পদার্থের ভর ২.২, ০.৯ ও ৮.২ গ্রাম; এদের যোগফলও ১১.৩ গ্রাম। দুই দিকের মোট ভর সমান। এটি ভরের নিত্যতা সূত্রের উদাহরণ। তুলনার আগে সব শুরুতে নেওয়া পদার্থ ও সব তৈরি হওয়া পদার্থের ভর যোগ করবে।",
+  "চলো, আজ একটা মজার सवाल দিয়ে শুরু করি। এবার দ্বিতীয় সূত্রটি দেখি। বৃষ্টি, নদী বা পরীক্ষাগার—যেখান থেকেই বিশুদ্ধ জল সংগ্রহ করা হোক, নমুনার মোট ভর আলাদা হতে পারে, কিন্তু বিশুদ্ধ জলের গঠন একই থাকে। প্রতিটি জলের অণুতে হাইড্রোজেন ও অক্সিজেন একই নির্দিষ্ট অনুপাতে থাকে। তাই ভরের অনুপাতও স্থির। এই বিষয়টি বোঝাতে জোসেফ প্রুস্ট স্থিরানুপাত সূত্র প্রতিষ্ঠা করেন।",
+  "দেখো, এখানে মূল কথাটা হলো—জোসেফ প্রুস্টের স্থিরানুপাত সূত্রকে একই নির্দিষ্ট অনুপাতের সূত্রও বলা হয়। কোনো বিশুদ্ধ রাসায়নিক যৌগে একই মৌলগুলি সর্বদা ভরের একই নির্দিষ্ট অনুপাতে যুক্ত থাকে। যৌগটি কোথা থেকে এসেছে বা কীভাবে তৈরি হয়েছে, তাতে অনুপাত বদলায় না। সূত্রটি বিশুদ্ধ যৌগের ক্ষেত্রে খাটে; মিশ্রণে উপাদানগুলির অনুপাত বদলাতে পারে।",
+  "এবার ব্যাপারটা একটু খেয়াল করো। জলে হাইড্রোজেন ও অক্সিজেনের ভরের অনুপাত ১:৮। তাই ৯ গ্রাম জলে ১ গ্রাম হাইড্রোজেন ও ৮ গ্রাম অক্সিজেন থাকে। নমুনা দ্বিগুণ করে ১৮ গ্রাম করলে হাইড্রোজেন হয় ২ গ্রাম এবং অক্সিজেন ১৬ গ্রাম। ২:১৬ সরল করলে আবার ১:৮ হয়। মোট ভর বদলালেও গঠনের অনুপাত স্থির থাকে।",
+  "সহজভাবে বললে, অ্যামোনিয়ায় নাইট্রোজেন ও হাইড্রোজেনের ভরের অনুপাত ১৪:৩। ১৭ গ্রাম অ্যামোনিয়ায় ১৪ গ্রাম নাইট্রোজেন ও ৩ গ্রাম হাইড্রোজেন থাকে। বিশুদ্ধ অ্যামোনিয়ার প্রতিটি নমুনায় এই অনুপাত একই। এর সংকেত NH₃; মানে প্রতিটি অণুতে একটি নাইট্রোজেন ও তিনটি হাইড্রোজেন পরমাণু থাকে।",
+  "চলো, একটা উদাহরণ দিয়ে বুঝি। পরমাণু হলো মৌলের ক্ষুদ্রতম কণা, যা রাসায়নিক বিক্রিয়ায় অংশ নেয়। পরমাণু ভীষণ ছোট; তাই এর মাপ বোঝাতে ন্যানোমিটারের মতো একক ব্যবহার করি। এক ন্যানোমিটার সমান ১০⁻⁹ মিটার।",
+  "এখানে মনে রাখার বিষয় হলো, প্রতিটি মৌলকে একটি রাসায়নিক প্রতীক দিয়ে প্রকাশ করা হয়। প্রতীকে এক বা দুটি অক্ষর থাকতে পারে। প্রথম অক্ষর বড় হাতের হয়; দ্বিতীয় অক্ষর থাকলে তা ছোট হাতের হয়। যেমন কার্বনের প্রতীক C, আর ক্যালসিয়ামের প্রতীক Ca।",
+  "আচ্ছা, এবার পরের ধাপে যাই। কিছু প্রতীক মৌলের ল্যাটিন নাম থেকে এসেছে। Sodium-এর প্রতীক Na, Natrium থেকে; potassium-এর K, Kalium থেকে; iron-এর Fe, Ferrum থেকে; copper-এর Cu, Cuprum থেকে। বড় ও ছোট হাতের অক্ষর খেয়াল করবে। Co হলো cobalt, কিন্তু CO কার্বন ও অক্সিজেনযুক্ত যৌগের সংকেত।",
+  "চলো, আজ একটা মজার सवाल দিয়ে শুরু করি। পরমাণুর ভর খুব কম। তাই একটি পরমাণুর ভর গ্রামে না লিখে unified atomic mass unit বা u ব্যবহার করি। কার্বন-১২ পরমাণুকে এই এককের মান নির্ধারণের ভিত্তি হিসেবে নেওয়া হয়েছে।",
+  "দেখো, এখানে মূল কথাটা হলো—একটি unified atomic mass unit হলো একটি কার্বন-১২ পরমাণুর ভরের ঠিক এক-দ্বাদশাংশ। এর সাহায্যে বিভিন্ন পরমাণুর ভর তুলনা করা যায়। যেমন, হাইড্রোজেনের পারমাণবিক ভর প্রায় ১ u, কার্বনের ১২ u এবং অক্সিজেনের ১৬ u।",
+  "এবার ব্যাপারটা একটু খেয়াল করো। প্রাকৃতিক ক্লোরিনে প্রধানত ক্লোরিন-৩৫ ও ক্লোরিন-৩৭ আইসোটোপ থাকে। আপেক্ষিক পারমাণবিক ভর তাদের প্রাচুর্যের ভিত্তিতে নির্ণীত গড়। তাই ক্লোরিনের গড় পারমাণবিক ভর প্রায় ৩৫.৫ u। চিত্রের ছোট দলটি ৩:১ প্রাচুর্যের অনুপাত বোঝায়।",
+  "সহজভাবে বললে, পরমাণু স্বাধীনভাবে থাকতে পারে, আবার অন্য পরমাণুর সঙ্গে যুক্তও হতে পারে। হিলিয়াম, নিয়ন ও আর্গন সাধারণ অবস্থায় পৃথক পরমাণু হিসেবে থাকে। এমন কণাকে একপরমাণুক বা monoatomic বলা হয়, কারণ প্রতিটি কণায় একটি পরমাণু থাকে।",
+  "চলো, একটা উদাহরণ দিয়ে বুঝি। দুটি পরমাণু নিয়ে গঠিত অণুকে দ্বিপরমাণুক বা diatomic বলে। হাইড্রোজেন, নাইট্রোজেন, অক্সিজেন ও ক্লোরিন সাধারণত H₂, N₂, O₂ ও Cl₂ অণু হিসেবে থাকে। প্রতীকের ডানদিকে নিচে লেখা ছোট সংখ্যা ওই মৌলের কতটি পরমাণু আছে তা জানায়।",
+  "এখানে মনে রাখার বিষয় হলো, ফসফরাস সাধারণত P₄ হিসেবে থাকে; এতে চারটি পরমাণু, তাই এটি চতুর্পরমাণুক। সালফার সাধারণত S₈ হিসেবে থাকে; এতে আটটি পরমাণু, তাই এটি বহুপরমাণুক। একটি মৌলের অণুতে মোট যতটি পরমাণু থাকে, সেই সংখ্যাকে atomicity বা পরমাণুকতা বলে।",
+  "আচ্ছা, এবার পরের ধাপে যাই। মৌলের অণুতে একই মৌলের পরমাণু থাকে, যেমন হাইড্রোজেন H₂। যৌগের অণুতে ভিন্ন মৌলের পরমাণু একই নির্দিষ্ট অনুপাতে রাসায়নিকভাবে যুক্ত থাকে। জলে হাইড্রোজেন ও অক্সিজেন, অ্যামোনিয়ায় নাইট্রোজেন ও হাইড্রোজেন, আর কার্বন ডাই-অক্সাইডে কার্বন ও অক্সিজেন থাকে।",
+  "চলো, আজ একটা মজার सवाल দিয়ে শুরু করি। আয়ন হলো আধানযুক্ত পরমাণু বা পরমাণুগুচ্ছ। কোনো পরমাণু এক বা একাধিক ইলেকট্রন হারালে ধনাত্মক আধানযুক্ত ক্যাটায়ন হয়। ইলেকট্রন গ্রহণ করলে ঋণাত্মক আধানযুক্ত অ্যানায়ন হয়। ইলেকট্রন স্থানান্তরের কারণেই আধানের পরিবর্তন ঘটে।",
+  "দেখো, এখানে মূল কথাটা হলো—ধনাত্মক আয়নকে ক্যাটায়ন বলে; উদাহরণ সোডিয়াম, ক্যালসিয়াম, অ্যালুমিনিয়াম ও অ্যামোনিয়াম আয়ন। ঋণাত্মক আয়নকে অ্যানায়ন বলে; উদাহরণ ক্লোরাইড, অক্সাইড, সালফাইড ও হাইড্রক্সাইড। উপরে লেখা ছোট চিহ্নটি আয়নের আধান বোঝায়।",
+  "এবার ব্যাপারটা একটু খেয়াল করো। কিছু আয়নে একাধিক পরমাণু থাকে; এদের বহুপারমাণবিক আয়ন বলে। গুচ্ছের পরমাণুগুলি একসঙ্গে থাকে এবং পুরো গুচ্ছটির একটি সামগ্রিক আধান থাকে। গুরুত্বপূর্ণ উদাহরণ অ্যামোনিয়াম, হাইড্রক্সাইড, নাইট্রেট, সালফেট, কার্বনেট ও ফসফেট। এদের সংকেত ও আধান দুটোই শিখবে।",
+  "সহজভাবে বললে, যোজনী হলো কোনো পরমাণু বা আয়নের সংযোজন ক্ষমতা। যৌগের সংকেত নির্ণয়ে এটি সাহায্য করে। সোডিয়ামের যোজনী ১, ম্যাগনেসিয়ামের ২, অ্যালুমিনিয়ামের ৩; ক্লোরিনের ১ এবং অক্সিজেনের ২। সরল আয়নের ক্ষেত্রে আধানের মান প্রায়ই যোজনী নির্দেশ করে।",
+  "চলো, একটা উদাহরণ দিয়ে বুঝি। কিছু মৌলের পরিবর্তনশীল যোজনী থাকে। লোহা তার উদাহরণ; এটি Fe²⁺ ও Fe³⁺ আয়ন গঠন করতে পারে। iron two ও iron three নামের Roman numeral দিয়ে যৌগে লোহার আধানের পার্থক্য বোঝানো হয়।",
+  "এখানে মনে রাখার বিষয় হলো, রাসায়নিক সংকেত মৌলের প্রতীক ও সংখ্যা দিয়ে কোনো পদার্থের গঠন প্রকাশ করে। জলের সংকেত H₂O; মানে একটি জলের অণুতে দুটি হাইড্রোজেন ও একটি অক্সিজেন পরমাণু থাকে। প্রতীকের ডানদিকে নিচে লেখা ছোট সংখ্যাকে subscript বা অধোলিখিত সংখ্যা বলে।",
+  "আচ্ছা, এবার পরের ধাপে যাই। রাসায়নিক সংকেত লেখার সময় মোট ধনাত্মক ও ঋণাত্মক আধানের ভারসাম্য থাকতে হবে। ম্যাগনেসিয়াম Mg²⁺ এবং ক্লোরাইড Cl⁻ আয়ন গঠন করে। একটি ম্যাগনেসিয়াম আয়নের জন্য দুটি ক্লোরাইড আয়ন দরকার। তাই সংকেত MgCl₂।",
+  "চলো, আজ একটা মজার सवाल দিয়ে শুরু করি। সংকেত লেখার criss-cross পদ্ধতি একটি সহজ কৌশল। অ্যালুমিনিয়ামের যোজনী ৩ এবং অক্সাইডের ২। সংখ্যা দুটি আড়াআড়ি বসালে Al₂O₃ হয়। শেষে অবশ্যই একবার মিলিয়ে নেবে, মোট ধনাত্মক ও ঋণাত্মক আধান সমান কি না।",
+  "দেখো, এখানে মূল কথাটা হলো—একাধিক বহুপারমাণবিক আয়ন লাগলে বন্ধনী ব্যবহার করি। ক্যালসিয়াম Ca²⁺ এবং হাইড্রক্সাইড OH⁻। তাই দুটি হাইড্রক্সাইড আয়ন দরকার; সংকেত Ca(OH)₂। বন্ধনীর বাইরের ২ সংখ্যাটি বন্ধনীর ভেতরের O ও H—দুই পরমাণুর ক্ষেত্রেই খাটে।",
+  "এবার ব্যাপারটা একটু খেয়াল করো। কয়েকটি সাধারণ সংকেত অনুশীলন করি। সোডিয়াম অক্সাইড Na₂O, অ্যালুমিনিয়াম ক্লোরাইড AlCl₃, সোডিয়াম সালফাইড Na₂S, ম্যাগনেসিয়াম হাইড্রক্সাইড Mg(OH)₂ এবং পটাশিয়াম সালফেট K₂SO₄। প্রতিটির আধানের ভারসাম্য বোঝার চেষ্টা করবে।",
+  "সহজভাবে বললে, আরও কয়েকটি সংকেত হলো ক্যালসিয়াম কার্বনেট CaCO₃, সোডিয়াম ফসফেট Na₃PO₄ এবং অ্যালুমিনিয়াম সালফেট Al₂(SO₄)₃। অ্যালুমিনিয়াম সালফেটে সালফেট আয়ন তিনবার আছে, তাই বন্ধনী দরকার। দুটি ভিন্ন মৌল দিয়ে গঠিত যৌগকে binary compound বা দ্বিমৌলিক যৌগ বলে।",
+  "চলো, একটা উদাহরণ দিয়ে বুঝি। আণবিক ভর হলো একটি অণুতে থাকা সব পরমাণুর পারমাণবিক ভরের যোগফল। জলের H₂O-তে হাইড্রোজেনের জন্য ২ গুণ ১ এবং অক্সিজেনের জন্য ১৬ যোগ করলে ১৮ u হয়। কার্বন ডাই-অক্সাইডে ১২ এবং ২ গুণ ১৬ যোগ করলে ৪৪ u হয়।",
+  "এখানে মনে রাখার বিষয় হলো, সালফিউরিক অ্যাসিড H₂SO₄-এর আণবিক ভর হিসাব করি। এতে দুটি হাইড্রোজেন, একটি সালফার ও চারটি অক্সিজেন পরমাণু আছে। তাই ২×১ + ৩২ + ৪×১৬ = ৯৮ u।",
+  "আচ্ছা, এবার পরের ধাপে যাই। আয়নীয় যৌগে ধনাত্মক ও ঋণাত্মক আয়ন পুনরাবৃত্ত বিন্যাসে সাজানো থাকে। এর সংকেত আয়নগুলির সরলতম পূর্ণসংখ্যার অনুপাত দেখায়। সেই সংকেতে থাকা পারমাণবিক ভরের যোগফলকে formula unit mass বলে। NaCl-এর ক্ষেত্রে ২৩ + ৩৫.৫ = ৫৮.৫ u।",
+  "চলো, আজ একটা মজার सवाल দিয়ে শুরু করি। জল ও কার্বন ডাই-অক্সাইডের মতো অণু দিয়ে গঠিত পদার্থের জন্য molecular mass বা আণবিক ভর ব্যবহার করি। সোডিয়াম ক্লোরাইড ও ক্যালসিয়াম ক্লোরাইডের মতো আয়নীয় যৌগের জন্য formula unit mass ব্যবহার করি। আয়নীয় যৌগ পৃথক অণু নয়, আয়নের পুনরাবৃত্ত বিন্যাস তৈরি করে।",
+  "দেখো, এখানে মূল কথাটা হলো—পরমাণু ও অণু এত ক্ষুদ্র এবং সংখ্যায় এত বেশি যে একে একে গোনা যায় না। তাই রসায়নবিদেরা mole বা মোল নামে গোনার একক ব্যবহার করেন। এক ডজন মানে ১২টি বস্তু; একইভাবে এক মোল মানে ৬.০২২×১০²³ নির্দিষ্ট কণা।",
+  "এবার ব্যাপারটা একটু খেয়াল করো। এক মোলে থাকা কতগুলো কণা আছে সেই সংখ্যাকে অ্যাভোগাড্রো ধ্রুবক বলে। এর মান ৬.০২২×১০²³ প্রতি মোল। মোল দিয়ে পরমাণু, অণু, আয়ন বা formula unit—যেকোনো নির্দিষ্ট কণা গোনা যায়। কোন ধরনের কণা গোনা হচ্ছে, তা সবসময় উল্লেখ করবে।",
+  "সহজভাবে বললে, কোনো পদার্থের এক মোলের ভরকে molar mass বা মোলার ভর বলে। একক সাধারণত গ্রাম প্রতি মোল। এক মোল কার্বন পরমাণুর ভর ১২ গ্রাম, এক মোল অক্সিজেন অণুর ৩২ গ্রাম এবং এক মোল জলের অণুর ১৮ গ্রাম।",
+  "চলো, একটা উদাহরণ দিয়ে বুঝি। মোলের সংখ্যা বের করার সবচেয়ে দরকারি সূত্র হলো n = m/M। এখানে n হলো মোলের সংখ্যা, m হলো গ্রামে দেওয়া ভর এবং M হলো গ্রাম প্রতি মোল এককে মোলার ভর। ভর ও মোলার ভরের একক সামঞ্জস্যপূর্ণ কি না একবার মিলিয়ে নেবে।",
+  "এখানে মনে রাখার বিষয় হলো, মোলের সংখ্যা থেকে ভর পেতে সূত্র: ভর = মোলের সংখ্যা × মোলার ভর। দুই মোল জলের ভর পেতে ২ × ১৮ গ্রাম প্রতি মোল হিসাব করি। উত্তর ৩৬ গ্রাম।",
+  "আচ্ছা, এবার পরের ধাপে যাই। কতগুলো কণা আছে সেই সংখ্যা বের করতে মোলের সংখ্যাকে অ্যাভোগাড্রো ধ্রুবক দিয়ে গুণ করতে হয়। দুই মোল জলের জন্য ২ × ৬.০২২×১০²³ করলে ১.২০৪৪×১০²⁴টি জলের অণু পাওয়া যায়।",
+  "চলো, আজ একটা মজার सवाल দিয়ে শুরু করি। কতগুলো কণা আছে সেই সংখ্যা দেওয়া থাকলে মোলের সংখ্যা পেতে অ্যাভোগাড্রো ধ্রুবক দিয়ে ভাগ করো। ৩.০১১×১০²³টি পরমাণুকে ৬.০২২×১০²³ দিয়ে ভাগ করলে ০.৫ মোল হয়।",
+  "দেখো, এখানে মূল কথাটা হলো—একটি সম্পূর্ণ উদাহরণ করি। ৪৪ গ্রাম কার্বন ডাই-অক্সাইডে কত মোল ও কত অণু আছে? এর মোলার ভর ৪৪ গ্রাম প্রতি মোল। ৪৪-কে ৪৪ দিয়ে ভাগ করলে ১ মোল হয়। এক মোলে ৬.০২২×১০²³টি অণু থাকে।",
+  "এবার ব্যাপারটা একটু খেয়াল করো। ৮ গ্রাম অক্সিজেন গ্যাসে কত অণু আছে? অক্সিজেন গ্যাস O₂, তাই এর মোলার ভর ৩২ গ্রাম প্রতি মোল। ৮÷৩২ = ০.২৫ মোল। অ্যাভোগাড্রো ধ্রুবক দিয়ে গুণ করলে ১.৫০৫৫×১০²³টি অণু পাওয়া যায়।",
+  "সহজভাবে বললে, একটি সাধারণ ভুল হলো অক্সিজেন পরমাণু ও অক্সিজেন অণুকে এক মনে করা। এক মোল অক্সিজেন পরমাণুর ভর ১৬ গ্রাম, কিন্তু এক মোল অক্সিজেন অণুর ভর ৩২ গ্রাম। তাই ০.৫ মোল অক্সিজেন পরমাণুর ভর ৮ গ্রাম।",
+  "চলো, একটা উদাহরণ দিয়ে বুঝি। শতকরা সংযুতি বোঝায় কোনো যৌগের মোট ভরের কত শতাংশ প্রতিটি মৌল থেকে এসেছে। এক মোল যৌগে মৌলটির ভরকে যৌগের মোট মোলার ভর দিয়ে ভাগ করে ১০০ দিয়ে গুণ করি। যেমন জল নিই।",
+  "এখানে মনে রাখার বিষয় হলো, জলে হাইড্রোজেনের ভর ১৮ গ্রামের মধ্যে ২ গ্রাম; তাই শতকরা পরিমাণ প্রায় ১১.১১ শতাংশ। অক্সিজেনের ভর ১৬ গ্রাম; তাই প্রায় ৮৮.৮৯ শতাংশ। দুটি শতকরা মান যোগ করলে ১০০ শতাংশ হয়।",
+  "আচ্ছা, এবার পরের ধাপে যাই। এখন অধ্যায়ের মূল ধারণাগুলি একসঙ্গে যুক্ত করি। রাসায়নিক সংযোজনের সূত্রগুলি ভরের সম্পর্ক বোঝায়। ডাল্টনের তত্ত্ব পদার্থকে পরমাণুর সাহায্যে ব্যাখ্যা করে। পরমাণু মিলে অণু ও যৌগ গঠন করে। আয়ন ও যোজনী সংকেত লিখতে সাহায্য করে। আর মোল নমুনার ভরকে কতগুলো কণা আছে সেই সংখ্যার সঙ্গে যুক্ত করে।",
+  "চলো, আজ একটা মজার सवाल দিয়ে শুরু করি। এটি জরুরি সূত্রগুলির তালিকা। এক u হলো কার্বন-১২ পরমাণুর ভরের এক-দ্বাদশাংশ। অ্যাভোগাড্রো ধ্রুবক ৬.০২২×১০²³ প্রতি মোল। মোল = ভর ÷ মোলার ভর; ভর = মোল × মোলার ভর; কতগুলো কণা আছে সেই সংখ্যা = মোল × অ্যাভোগাড্রো ধ্রুবক; মোল = কতগুলো কণা আছে সেই সংখ্যা ÷ অ্যাভোগাড্রো ধ্রুবক। শতকরা ভর = মৌলের ভর ÷ যৌগের ভর × ১০০।",
+  "দেখো, এখানে মূল কথাটা হলো—এই পাঠ শেষ হয়েছে। দুটি রাসায়নিক সংযোজনের সূত্র ব্যাখ্যা করতে, ডাল্টনের তত্ত্ব বলতে, সংকেত লিখতে, আণবিক ও formula unit mass হিসাব করতে, মোলের অঙ্ক সমাধান করতে এবং শতকরা সংযুতি বের করতে পারো কি না যাচাই করো। অনুশীলন চালিয়ে যাও এবং অধ্যায়ের প্রশ্ন দিয়ে নিজের প্রস্তুতি পরীক্ষা করো।"
+],
+  hi: [
+  "चलो, आज एक मज़ेदार सवाल से शुरू करते हैं।  जिस चीज़ का द्रव्यमान होता है और जो स्थान घेरती है, उसे पदार्थ कहते हैं—जैसे किताब, पानी, हवा और धातुएँ। पदार्थ किससे बना है? क्या इसे हमेशा छोटे टुकड़ों में बाँट सकते हैं, या इसके बहुत छोटे घटक होते हैं? इसी प्रश्न ने परमाणु के शुरुआती विचार को जन्म दिया।",
+  "देखो, यहाँ सबसे ज़रूरी बात यह है—प्राचीन भारतीय दार्शनिक कणाद ने प्रस्ताव दिया कि पदार्थ बहुत सूक्ष्म कणों से बना है। बार-बार विभाजित करने पर अंततः ऐसा अति सूक्ष्म कण मिलेगा जिसे और विभाजित नहीं किया जा सकता—यह विचार ‘परमाणु’ से जुड़ा है। यह एक शुरुआती दार्शनिक विचार था, आधुनिक रसायन विज्ञान का प्रयोगों से सिद्ध परमाणु सिद्धांत नहीं।",
+  "अब इस बात को ध्यान से समझो। प्राचीन यूनानी दार्शनिक डेमोक्रिटस ने भी कहा कि पदार्थ बहुत छोटे कणों से बना है। उन्होंने ‘एटमोस’ शब्द का प्रयोग किया, जिसका अर्थ है अविभाज्य। परमाणु और एटमोस के विचार बताते हैं कि लोगों ने पदार्थ के सूक्ष्म घटकों के बारे में सोचना शुरू कर दिया था। आधुनिक परमाणु सिद्धांत के लिए प्रयोगात्मक प्रमाण और सटीक माप आवश्यक थे।",
+  "सीधी-सी बात है, रासायनिक अभिक्रिया में एक या अधिक प्रारंभिक पदार्थ बदलकर नए पदार्थ बनाते हैं। प्रारंभिक पदार्थ अभिकारक और बनने वाले पदार्थ उत्पाद कहलाते हैं। अभिक्रिया के दौरान परमाणु नए संयोजन में व्यवस्थित होते हैं। प्रश्न है—क्या अभिक्रिया में पदार्थ का द्रव्यमान घटता, बढ़ता या संरक्षित रहता है? एंटोनी लैवॉज़िए ने इसकी जाँच करके एक महत्वपूर्ण नियम स्थापित किया।",
+  "चलो, एक उदाहरण से समझते हैं। लैवॉज़िए ने द्रव्यमान संरक्षण का नियम स्थापित किया। रासायनिक अभिक्रिया में द्रव्यमान न तो बनाया जा सकता है और न नष्ट किया जा सकता है। सभी अभिकारकों का कुल द्रव्यमान सभी उत्पादों के कुल द्रव्यमान के बराबर होता है। परमाणुओं की व्यवस्था बदलती है, लेकिन कुल द्रव्यमान एक जैसा रहता है। सही तुलना के लिए अभिक्रिया में शामिल सभी पदार्थों को गिनना आवश्यक है।",
+  "यह बात याद रखना, पाठ्यकिताब के प्रयोग में फ्लास्क को बंद रखना क्यों ज़रूरी है? यदि अभिक्रिया में गैस बनती है, तो खुले फ्लास्क से वह बाहर निकल सकती है। तब फ्लास्क और बचे पदार्थ का द्रव्यमान कम दिखाई देगा। इसका अर्थ द्रव्यमान का नष्ट होना नहीं है; कुछ पदार्थ मापे जा रहे तंत्र से बाहर चला गया। कॉर्क या ढक्कन पदार्थ को अंदर आने या बाहर जाने से रोकता है, ताकि पूरे तंत्र का द्रव्यमान पहले और बाद में तुलना किया जा सके।",
+  "अच्छा, अब अगले कदम पर चलते हैं। संख्याएँ देखें। अभिकारकों के द्रव्यमान 5.3 ग्राम और 6 ग्राम हैं; कुल 11.3 ग्राम। उत्पादों के द्रव्यमान 2.2, 0.9 और 8.2 ग्राम हैं; इनका योग भी 11.3 ग्राम है। दोनों ओर कुल द्रव्यमान समान है। यह द्रव्यमान संरक्षण के नियम का उदाहरण है। तुलना से पहले सभी अभिकारकों और उत्पादों के द्रव्यमान जोड़ें।",
+  "चलो, आज एक मज़ेदार सवाल से शुरू करते हैं। अब दूसरा नियम समझते हैं। वर्षा, नदी या प्रयोगशाला—किसी भी स्रोत से शुद्ध पानी लें, नमूनों का कुल द्रव्यमान अलग हो सकता है, लेकिन शुद्ध पानी की संरचना समान रहती है। हर पानी के अणु में हाइड्रोजन और ऑक्सीजन निश्चित अनुपात में होते हैं। तो उनका द्रव्यमान अनुपात भी निश्चित रहता है। जोसेफ प्राउस्ट ने इसे स्थिर अनुपात का नियम कहा।",
+  "देखो, यहाँ सबसे ज़रूरी बात यह है—जोसेफ प्राउस्ट ने स्थिर अनुपात का नियम दिया, जिसे निश्चित अनुपात का नियम भी कहते हैं। किसी शुद्ध रासायनिक यौगिक में वही तत्व हमेशा द्रव्यमान के निश्चित अनुपात में मिलते हैं। यौगिक का स्रोत या उसे बनाने की विधि इस अनुपात को नहीं बदलती। यह नियम शुद्ध यौगिकों पर लागू होता है; मिश्रणों में घटकों का अनुपात बदल सकता है।",
+  "अब इस बात को ध्यान से समझो। पानी में हाइड्रोजन और ऑक्सीजन का द्रव्यमान अनुपात 1:8 है। तो 9 ग्राम पानी में 1 ग्राम हाइड्रोजन और 8 ग्राम ऑक्सीजन होती है। नमूना दोगुना करके 18 ग्राम करें, तो हाइड्रोजन 2 ग्राम और ऑक्सीजन 16 ग्राम होगी। 2:16 को सरल करने पर फिर 1:8 मिलता है। कुल द्रव्यमान बदलता है, लेकिन संरचना का अनुपात स्थिर रहता है।",
+  "सीधी-सी बात है, अमोनिया में नाइट्रोजन और हाइड्रोजन का द्रव्यमान अनुपात 14:3 होता है। 17 ग्राम अमोनिया में 14 ग्राम नाइट्रोजन और 3 ग्राम हाइड्रोजन होती है। शुद्ध अमोनिया के हर नमूने में यही अनुपात रहता है। इसका सूत्र NH₃ है; प्रत्येक अणु में एक नाइट्रोजन और तीन हाइड्रोजन परमाणु होते हैं।",
+  "चलो, एक उदाहरण से समझते हैं। परमाणु किसी तत्व का सबसे छोटा कण है जो रासायनिक अभिक्रिया में भाग लेता है। परमाणु बहुत छोटे होते हैं, तो उनके आकार को बताने के लिए नैनोमीटर जैसी इकाई उपयोग की जाती है। एक नैनोमीटर, 10⁻⁹ मीटर के बराबर है।",
+  "यह बात याद रखना, हर तत्व को एक रासायनिक प्रतीक से दर्शाया जाता है। प्रतीक में एक या दो अक्षर हो सकते हैं। पहला अक्षर हमेशा बड़ा और दूसरा अक्षर, यदि हो, छोटा लिखा जाता है। जैसे कार्बन का प्रतीक C और कैल्शियम का Ca है।",
+  "अच्छा, अब अगले कदम पर चलते हैं। कुछ रासायनिक प्रतीक तत्वों के लैटिन नामों से बने हैं। Sodium का Na, Natrium से; potassium का K, Kalium से; iron का Fe, Ferrum से; और copper का Cu, Cuprum से आया है। बड़े और छोटे अक्षरों का ध्यान रखना। Co का अर्थ cobalt है, जबकि CO कार्बन और ऑक्सीजन वाले यौगिक का सूत्र है।",
+  "चलो, आज एक मज़ेदार सवाल से शुरू करते हैं। परमाणुओं का द्रव्यमान बहुत कम होता है। अलग-अलग परमाणुओं का द्रव्यमान ग्राम में लिखने के बजाय वैज्ञानिक unified atomic mass unit, यानी u, का उपयोग करते हैं। कार्बन-12 परमाणु को इस इकाई का मान तय करने के लिए संदर्भ माना गया है।",
+  "देखो, यहाँ सबसे ज़रूरी बात यह है—एक unified atomic mass unit, एक कार्बन-12 परमाणु के द्रव्यमान का ठीक एक-बटा-बारहवाँ भाग है। इससे अलग-अलग परमाणुओं के द्रव्यमान की तुलना की जाती है। जैसे हाइड्रोजन का परमाणु द्रव्यमान लगभग 1 u, कार्बन का 12 u और ऑक्सीजन का 16 u है।",
+  "अब इस बात को ध्यान से समझो। प्राकृतिक क्लोरीन में मुख्यतः क्लोरीन-35 और क्लोरीन-37 समस्थानिक होते हैं। इसका सापेक्ष परमाणु द्रव्यमान उनकी प्राकृतिक मात्रा के आधार पर निकाला गया भारित औसत है। तो औसत लगभग 35.5 u होता है। चित्र में छोटा समूह 3:1 की मात्रा का अनुपात दिखाता है।",
+  "सीधी-सी बात है, परमाणु स्वतंत्र रूप से रह सकते हैं या दूसरे परमाणुओं से जुड़ सकते हैं। हीलियम, निऑन और आर्गन सामान्य परिस्थितियों में अलग-अलग परमाणुओं के रूप में पाए जाते हैं। ऐसे कण monoatomic या एकपरमाणुक कहलाते हैं, क्योंकि प्रत्येक कण में एक परमाणु होता है।",
+  "चलो, एक उदाहरण से समझते हैं। दो परमाणुओं से बने अणु को diatomic या द्विपरमाणुक कहते हैं। हाइड्रोजन, नाइट्रोजन, ऑक्सीजन और क्लोरीन सामान्यतः H₂, N₂, O₂ और Cl₂ अणुओं के रूप में पाए जाते हैं। प्रतीक के नीचे लिखा छोटा अंक बताता है कि उस तत्व के कितने परमाणु हैं।",
+  "यह बात याद रखना, फॉस्फोरस सामान्यतः P₄ के रूप में पाया जाता है; इसमें चार परमाणु होते हैं, तो यह tetra-atomic है। सल्फर सामान्यतः S₈ के रूप में होता है; इसमें आठ परमाणु होते हैं, तो यह polyatomic है। किसी तत्व के एक अणु में परमाणुओं की संख्या को atomicity कहते हैं।",
+  "अच्छा, अब अगले कदम पर चलते हैं। तत्वों के अणुओं में एक ही तत्व के परमाणु होते हैं, जैसे हाइड्रोजन H₂। यौगिकों के अणुओं में अलग-अलग तत्वों के परमाणु निश्चित अनुपात में रासायनिक रूप से जुड़े होते हैं। पानी में हाइड्रोजन और ऑक्सीजन, अमोनिया में नाइट्रोजन और हाइड्रोजन, तथा कार्बन डाइऑक्साइड में कार्बन और ऑक्सीजन होते हैं।",
+  "चलो, आज एक मज़ेदार सवाल से शुरू करते हैं। आयन वह परमाणु या परमाणुओं का समूह है जिस पर विद्युत आवेश होता है। परमाणु एक या अधिक इलेक्ट्रॉन खोता है, तो वह धनावेशित cation बनता है। इलेक्ट्रॉन निकालने पर वह ऋणावेशित anion बनता है। इलेक्ट्रॉनों के स्थानांतरण से ही आवेश बदलता है।",
+  "देखो, यहाँ सबसे ज़रूरी बात यह है—धनावेशित आयनों को cation कहते हैं; उदाहरण हैं sodium, calcium, aluminium और ammonium आयन। ऋणावेशित आयनों को anion कहते हैं; उदाहरण हैं chloride, oxide, sulphide और hydroxide आयन। ऊपर लिखा छोटा चिह्न आयन का आवेश बताता है।",
+  "अब इस बात को ध्यान से समझो। कुछ आयनों में एक से अधिक परमाणु होते हैं; इन्हें polyatomic ions कहते हैं। समूह के परमाणु साथ रहते हैं और पूरा समूह एक कुल आवेश रखता है। महत्वपूर्ण उदाहरण ammonium, hydroxide, nitrate, sulphate, carbonate और phosphate हैं। इनके सूत्र और आवेश दोनों याद रखें।",
+  "सीधी-सी बात है, Valency या संयोजकता किसी परमाणु या आयन की संयोजन क्षमता है। इससे यौगिक का सूत्र लिखने में मदद मिलती है। Sodium की संयोजकता 1, magnesium की 2 और aluminium की 3 है। Chlorine की 1 और oxygen की 2 है। सरल आयनों में आवेश का परिमाण अक्सर संयोजकता बताता है।",
+  "चलो, एक उदाहरण से समझते हैं। कुछ तत्वों की संयोजकता बदल सकती है। Iron इसका उदाहरण है। यह iron two plus और iron three plus आयन बना सकता है। नामों में Roman numerals का उपयोग यौगिक में लोहे के आवेश का अंतर बताने के लिए किया जाता है।",
+  "यह बात याद रखना, रासायनिक सूत्र तत्वों के प्रतीकों और संख्याओं से किसी पदार्थ की संरचना दिखाता है। पानी का सूत्र H₂O है। इसका अर्थ है कि एक पानी के अणु में दो हाइड्रोजन और एक ऑक्सीजन परमाणु होता है। प्रतीक के नीचे दाईं ओर लिखा छोटा अंक subscript कहते हैं।",
+  "अच्छा, अब अगले कदम पर चलते हैं। रासायनिक सूत्र लिखते समय कुल धनात्मक और ऋणात्मक आवेश बराबर होने चाहिए। Magnesium, Mg²⁺ आयन और chloride, Cl⁻ आयन बनाता है। एक magnesium आयन के लिए दो chloride आयन चाहिए। तो सूत्र MgCl₂ है।",
+  "चलो, आज एक मज़ेदार सवाल से शुरू करते हैं। Criss-cross विधि सूत्र लिखने का एक आसान तरीका है। Aluminium की संयोजकता 3 और oxide की 2 है। दोनों संख्याओं को आड़ा लिखने पर Al₂O₃ मिलता है। अंत में एक बार जाँच लें कि कुल धनात्मक और ऋणात्मक आवेश बराबर हैं।",
+  "देखो, यहाँ सबसे ज़रूरी बात यह है—जब एक से अधिक polyatomic ion चाहिए, तो कोष्ठक लगाते हैं। Calcium का आवेश Ca²⁺ और hydroxide का OH⁻ है। तो दो hydroxide आयन चाहिए और सूत्र Ca(OH)₂ होगा। कोष्ठक के बाहर लिखा 2, अंदर के O और H दोनों पर लागू होता है।",
+  "अब इस बात को ध्यान से समझो। कुछ सामान्य सूत्रों का अभ्यास करें। Sodium oxide Na₂O, aluminium chloride AlCl₃, sodium sulphide Na₂S, magnesium hydroxide Mg(OH)₂ और potassium sulphate K₂SO₄ है। हर सूत्र के पीछे आवेशों का संतुलन समझें।",
+  "सीधी-सी बात है, कुछ और सूत्र हैं: calcium carbonate CaCO₃, sodium phosphate Na₃PO₄ और aluminium sulphate Al₂(SO₄)₃। Aluminium sulphate में sulphate आयन तीन बार है, तो कोष्ठक लगते हैं। दो अलग-अलग तत्वों से बने यौगिक को binary compound कहते हैं।",
+  "चलो, एक उदाहरण से समझते हैं। Molecular mass किसी एक अणु में मौजूद सभी परमाणुओं के परमाणु द्रव्यमानों का योग है। पानी H₂O के लिए हाइड्रोजन का 2 गुणा 1 और ऑक्सीजन का 16 जोड़ें; उत्तर 18 u है। Carbon dioxide के लिए 12 और 2 गुणा 16 जोड़ने पर 44 u मिलता है।",
+  "यह बात याद रखना, Sulphuric acid H₂SO₄ का molecular mass निकालें। इसमें दो hydrogen, एक sulphur और चार oxygen परमाणु हैं। तो 2×1 + 32 + 4×16 = 98 u।",
+  "अच्छा, अब अगले कदम पर चलते हैं। Ionic compounds में धनात्मक और ऋणात्मक आयन दोहराते हुए एक संरचना में व्यवस्थित होते हैं। उनका सूत्र आयनों का सबसे सरल पूर्णांक अनुपात दिखाता है। उस सूत्र में दर्शाए गए परमाणु द्रव्यमानों के योग को formula unit mass कहते हैं। Sodium chloride के लिए 23 + 35.5 = 58.5 u।",
+  "चलो, आज एक मज़ेदार सवाल से शुरू करते हैं। पानी और carbon dioxide जैसे अणुओं से बने पदार्थों के लिए molecular mass उपयोग करते हैं। Sodium chloride और calcium chloride जैसे ionic compounds के लिए formula unit mass उपयोग होता है। Ionic compounds अलग-अलग अणु नहीं, बल्कि आयनों की दोहराती हुई व्यवस्था बनाते हैं।",
+  "देखो, यहाँ सबसे ज़रूरी बात यह है—परमाणु और अणु इतने छोटे और इतने अधिक होते हैं कि उन्हें एक-एक करके गिनना संभव नहीं। तो रसायनज्ञ mole नाम की गणना इकाई उपयोग करते हैं। एक dozen में 12 वस्तुएँ होती हैं; उसी तरह एक mole में 6.022×10²³ निर्दिष्ट कण होते हैं।",
+  "अब इस बात को ध्यान से समझो। एक mole में मौजूद कणों की संख्या Avogadro constant कहते हैं। इसका मान 6.022×10²³ प्रति mole है। Mole से atoms, molecules, ions या formula units गिने जा सकते हैं। हमेशा साफ़-साफ़ बताएं कि किस प्रकार के कण गिने जा रहे हैं।",
+  "सीधी-सी बात है, किसी पदार्थ के एक mole के द्रव्यमान को molar mass कहते हैं। इसकी इकाई सामान्यतः gram per mole होती है। एक mole carbon atoms का द्रव्यमान 12 gram, एक mole oxygen molecules का 32 gram और एक mole water molecules का 18 gram होता है।",
+  "चलो, एक उदाहरण से समझते हैं। Moles निकालने का सबसे उपयोगी सूत्र है n = m/M। यहाँ n मोलों की संख्या, m ग्राम में दिया गया द्रव्यमान और M gram per mole में molar mass है। एक बार जाँच लें कि द्रव्यमान और molar mass की इकाइयाँ एक-दूसरे के अनुकूल हैं।",
+  "यह बात याद रखना, Moles से द्रव्यमान निकालने के लिए सूत्र है: द्रव्यमान = moles × molar mass। दो mole पानी का द्रव्यमान निकालने के लिए 2 × 18 gram per mole करें। उत्तर 36 gram है।",
+  "अच्छा, अब अगले कदम पर चलते हैं। कणों की संख्या निकालने के लिए moles को Avogadro constant से गुणा करें। दो mole पानी के लिए 2 × 6.022×10²³ करने पर 1.2044×10²⁴ water molecules मिलते हैं।",
+  "चलो, आज एक मज़ेदार सवाल से शुरू करते हैं। यदि कणों की संख्या दी हो, तो moles पाने के लिए उसे Avogadro constant से भाग दें। 3.011×10²³ atoms को 6.022×10²³ से भाग देने पर 0.5 mole मिलता है।",
+  "देखो, यहाँ सबसे ज़रूरी बात यह है—एक पूरा उदाहरण हल करें। 44 gram carbon dioxide में कितने moles और molecules हैं? इसका molar mass 44 gram per mole है। 44 को 44 से भाग देने पर 1 mole मिलता है। एक mole में 6.022×10²³ molecules होते हैं।",
+  "अब इस बात को ध्यान से समझो। 8 gram oxygen gas में molecules की संख्या निकालें। Oxygen gas O₂ होती है, तो इसका molar mass 32 gram per mole है। 8÷32 = 0.25 mole। Avogadro constant से गुणा करने पर 1.5055×10²³ molecules मिलते हैं।",
+  "सीधी-सी बात है, एक आम गलती oxygen atoms और oxygen molecules को एक जैसा मानना है। एक mole oxygen atoms का द्रव्यमान 16 gram, जबकि एक mole oxygen molecules का 32 gram है। तो 0.5 mole oxygen atoms का द्रव्यमान 8 gram होगा।",
+  "चलो, एक उदाहरण से समझते हैं। Percentage composition बताती है कि किसी यौगिक के कुल द्रव्यमान का कितना प्रतिशत प्रत्येक तत्व से आता है। एक mole यौगिक में उस तत्व के द्रव्यमान को कुल molar mass से भाग देकर 100 से गुणा करें। जैसे पानी लेते हैं।",
+  "यह बात याद रखना, पानी में 18 gram में से hydrogen का द्रव्यमान 2 gram है, तो उसका प्रतिशत लगभग 11.11% है। Oxygen का द्रव्यमान 16 gram है, तो उसका प्रतिशत लगभग 88.89% है। दोनों प्रतिशतों का योग 100% होता है।",
+  "अच्छा, अब अगले कदम पर चलते हैं। अब अध्याय के मुख्य विचारों को जोड़ते हैं। रासायनिक संयोजन के नियम द्रव्यमान के संबंध बताते हैं। Dalton का सिद्धांत पदार्थ को परमाणुओं के आधार पर समझाता है। परमाणु मिलकर molecules और compounds बनाते हैं। Ions और valency सूत्र लिखने में मदद करते हैं। Mole नमूने के द्रव्यमान को कणों की संख्या से जोड़ता है।",
+  "चलो, आज एक मज़ेदार सवाल से शुरू करते हैं। यह आवश्यक सूत्र-पत्र है। एक u, carbon-12 परमाणु के द्रव्यमान का एक-बटा-बारहवाँ भाग है। Avogadro constant 6.022×10²³ प्रति mole है। Moles = mass ÷ molar mass; mass = moles × molar mass; entities = moles × Avogadro constant; moles = entities ÷ Avogadro constant। Mass percentage = तत्व का द्रव्यमान ÷ यौगिक का द्रव्यमान × 100।",
+  "देखो, यहाँ सबसे ज़रूरी बात यह है—आपने यह पाठ पूरा कर लिया है। एक बार जाँच लें कि आप रासायनिक संयोजन के दोनों नियम समझा सकते हैं, Dalton का सिद्धांत बता सकते हैं, सूत्र लिख सकते हैं, molecular और formula unit mass निकाल सकते हैं, mole के प्रश्न हल कर सकते हैं और percentage composition ज्ञात कर सकते हैं। अभ्यास जारी रखें और अध्याय के प्रश्नों से अपनी तैयारी एक बार जाँच लें।"
+]
+};
+
+const stage = document.getElementById("stage");
+const sceneGrid = document.getElementById("sceneGrid");
+const progressBar = document.getElementById("progressBar");
+const progressText = document.getElementById("progressText");
+const topicLabel = document.getElementById("topicLabel");
+const voiceSelect = document.getElementById("voiceSelect");
+const voiceStatus = document.getElementById("voiceStatus");
+
+const playButton = document.getElementById("playButton");
+const pauseButton = document.getElementById("pauseButton");
+const stopButton = document.getElementById("stopButton");
+const previousButton = document.getElementById("previousButton");
+const nextButton = document.getElementById("nextButton");
+const replayButton = document.getElementById("replayButton");
+
+let currentScene = 0;
+let currentUtterance = null;
+let selectedVoice = null;
+
+const styleEnhancements = document.createElement("style");
+styleEnhancements.textContent = `
+  @keyframes objectApproach {
+    0% { transform:translateX(-35px) scale(.7); opacity:.2; }
+    100% { transform:translateX(0) scale(1); opacity:1; }
+  }
+  @keyframes arrowTravel {
+    0%,100% { transform:translateX(-5px); opacity:.6; }
+    50% { transform:translateX(8px); opacity:1; }
+  }
+  @keyframes containerPulse {
+    0%,100% { transform:scale(1); box-shadow:0 0 12px #38bdf855; }
+    50% { transform:scale(1.04); box-shadow:0 0 28px #38bdf899; }
+  }
+  @keyframes liquidMove {
+    0%,100% { transform:translateY(3px) rotate(-2deg); }
+    50% { transform:translateY(-4px) rotate(2deg); }
+  }
+  @keyframes balanceTravel {
+    0%,100% { transform:rotate(-5deg); }
+    50% { transform:rotate(5deg); }
+  }
+  @keyframes barGrow {
+    from { transform:scaleX(.15); transform-origin:left; }
+    to { transform:scaleX(1); transform-origin:left; }
+  }
+  .scene {
+    animation:sceneEnter .65s ease both;
+  }
+  .scene .visual-area {
+    perspective:900px;
+  }
+  .scene .ball {
+    animation:objectApproach 1s ease both, corePulse 3s ease-in-out infinite;
+  }
+  .scene .arrow {
+    display:inline-block;
+    animation:arrowTravel 1.8s ease-in-out infinite;
+  }
+  .scene .bond {
+    animation:containerPulse 2.8s ease-in-out infinite;
+  }
+  .scene .floating-label {
+    animation:labelFloat 3.2s ease-in-out infinite;
+  }
+  .scene .molecule {
+    transform-style:preserve-3d;
+    animation:moleculeTravel 6s ease-in-out infinite;
+  }
+`;
+
+document.head.appendChild(styleEnhancements);
+
+function getSceneHTML(scene, index) {
+  return `
+    <article class="scene">
+      <div class="copy">
+        <div class="lesson-number">SCENE ${index + 1} / ${lessonScenes.length}</div>
+        <div class="topic-label">${scene.topic}</div>
+        <h2>${scene.title}</h2>
+        <div class="lesson-body">${scene.body}</div>
+      </div>
+      <div class="visual-column">
+        <div class="visual-area">
+          ${scene.visual}
+          <div class="visual-caption">${scene.caption}</div>
+        </div>
+        <div class="info-panel">
+          <h3>Key idea</h3>
+          <p>${scene.caption}</p>
+          <p class="scene-counter">Scene ${index + 1} of ${lessonScenes.length}</p>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+function renderScene(index) {
+  currentScene = Math.max(0, Math.min(index, lessonScenes.length - 1));
+
+  const scene = lessonScenes[currentScene];
+
+  stage.innerHTML = getSceneHTML(scene, currentScene);
+  topicLabel.textContent = scene.topic;
+  progressText.textContent = `Scene ${currentScene + 1} of ${lessonScenes.length}`;
+  progressBar.style.width = `${((currentScene + 1) / lessonScenes.length) * 100}%`;
+
+  previousButton.disabled = currentScene === 0;
+  nextButton.disabled = currentScene === lessonScenes.length - 1;
+
+  [...sceneGrid.children].forEach((dot, i) => {
+    dot.classList.toggle("active", i === currentScene);
+  });
+
+  sceneGrid.querySelector(".active")?.scrollIntoView({
+    behavior: "smooth",
+    block: "nearest",
+    inline: "center"
+  });
+}
+
+function buildSceneButtons() {
+  sceneGrid.innerHTML = "";
+
+  lessonScenes.forEach((scene, index) => {
+    const button = document.createElement("button");
+    button.className = "scene-dot";
+    button.type = "button";
+    button.textContent = String(index + 1);
+    button.title = `${index + 1}. ${scene.title}`;
+    button.setAttribute("aria-label", `Go to scene ${index + 1}: ${scene.title}`);
+
+    button.addEventListener("click", () => {
+      stopNarration();
+      renderScene(index);
+    });
+
+    sceneGrid.appendChild(button);
+  });
+}
+
+function getLanguageVoice(languageCode) {
+  if (!("speechSynthesis" in window)) return null;
+  const voices = window.speechSynthesis.getVoices();
+  const prefix = languageCode.toLowerCase();
+  const matches = voices.filter(voice =>
+    (voice.lang || "").toLowerCase().startsWith(prefix)
+  );
+  if (!matches.length) return null;
+
+  // Prefer Indian English, Bengali (India), and Hindi (India) when available.
+  const preferredRegion = { en: "en-in", bn: "bn-in", hi: "hi-in" }[prefix];
+  return matches.find(voice => voice.lang.toLowerCase() === preferredRegion)
+    || matches.find(voice => voice.default)
+    || matches[0];
+}
+
+function loadVoices() {
+  if (!("speechSynthesis" in window)) {
+    voiceSelect.disabled = true;
+    voiceStatus.textContent = "Speech voices are unavailable in this browser.";
+    playButton.disabled = true;
+    pauseButton.disabled = true;
+    stopButton.disabled = true;
+    replayButton.disabled = true;
+    return;
+  }
+
+  let savedLanguage = "en";
+  try {
+    savedLanguage = localStorage.getItem("atomsMoleculesLanguage") || "en";
+  } catch (error) {
+    console.warn("Saved language preference is unavailable.", error);
+  }
+  if (["en", "bn", "hi"].includes(savedLanguage)) {
+    voiceSelect.value = savedLanguage;
+  }
+  updateVoiceStatus();
+}
+
+function updateVoiceStatus() {
+  const language = voiceSelect.value || "en";
+  const names = { en: "English", bn: "Bengali", hi: "Hindi" };
+  const voice = getLanguageVoice(language);
+  voiceStatus.textContent = voice
+    ? `${names[language]} voice ready: ${voice.name}`
+    : `No ${names[language]} voice found on this device. Install/enable a ${names[language]} speech voice in device settings.`;
+}
+
+let autoAdvanceTimer = null;
+
+function stopNarration() {
+  if (autoAdvanceTimer !== null) {
+    clearTimeout(autoAdvanceTimer);
+    autoAdvanceTimer = null;
+  }
+
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+  }
+
+  currentUtterance = null;
+}
+
+function speakCurrentScene() {
+  if (!("speechSynthesis" in window)) {
+    alert("Speech synthesis is not available in this browser. You can still read the lesson text.");
+    return;
+  }
+
+  stopNarration();
+
+  const scene = lessonScenes[currentScene];
+  const finishedScene = currentScene;
+  const language = voiceSelect.value || "en";
+  const narrationText = language === "bn"
+    ? narrationTranslations.bn[currentScene]
+    : language === "hi"
+      ? narrationTranslations.hi[currentScene]
+      : scene.narration;
+
+  if (!narrationText) {
+    alert("The narration for this scene is not available in the selected language.");
+    return;
+  }
+
+  const voice = getLanguageVoice(language);
+  if (!voice) {
+    updateVoiceStatus();
+    alert(`No ${language === "bn" ? "Bengali" : language === "hi" ? "Hindi" : "English"} speech voice is available on this device. The lesson text is still available in English. Please enable or install that language's speech voice in your device settings.`);
+    return;
+  }
+
+  const utterance = new SpeechSynthesisUtterance(narrationText);
+  utterance.lang = voice.lang;
+  utterance.voice = voice;
+
+  utterance.rate = 0.95;
+  utterance.pitch = 1;
+  utterance.volume = 1;
+
+  currentUtterance = utterance;
+
+  utterance.onend = () => {
+    if (currentUtterance !== utterance) return;
+
+    currentUtterance = null;
+
+    // Automatically move to the next scene after narration finishes.
+    if (finishedScene < lessonScenes.length - 1) {
+      autoAdvanceTimer = window.setTimeout(() => {
+        autoAdvanceTimer = null;
+
+        // Do not advance if the user manually changed or stopped playback.
+        if (currentUtterance === null && currentScene === finishedScene) {
+          renderScene(finishedScene + 1);
+          speakCurrentScene();
+        }
+      }, 350);
+    }
+  };
+
+  utterance.onerror = event => {
+    console.warn("Narration error:", event.error);
+
+    if (currentUtterance === utterance) {
+      currentUtterance = null;
+    }
+  };
+
+  window.speechSynthesis.speak(utterance);
+}
+
+
+voiceSelect.addEventListener("change", () => {
+  const wasSpeaking = "speechSynthesis" in window && window.speechSynthesis.speaking;
+  stopNarration();
+  try {
+    localStorage.setItem("atomsMoleculesLanguage", voiceSelect.value);
+  } catch (error) {
+    console.warn("Language preference could not be saved.", error);
+  }
+  updateVoiceStatus();
+  // If narration was playing, restart the current scene in the newly selected language.
+  if (wasSpeaking) speakCurrentScene();
+});
+
+playButton.addEventListener("click", speakCurrentScene);
+
+pauseButton.addEventListener("click", () => {
+  if ("speechSynthesis" in window && window.speechSynthesis.speaking) {
+    if (window.speechSynthesis.paused) {
+      window.speechSynthesis.resume();
+    } else {
+      window.speechSynthesis.pause();
+    }
+  }
+});
+
+stopButton.addEventListener("click", stopNarration);
+
+replayButton.addEventListener("click", () => {
+  speakCurrentScene();
+});
+
+previousButton.addEventListener("click", () => {
+  stopNarration();
+  renderScene(currentScene - 1);
+});
+
+nextButton.addEventListener("click", () => {
+  stopNarration();
+  renderScene(currentScene + 1);
+});
+
+const restartButton = document.getElementById("restartButton");
+restartButton.addEventListener("click", () => {
+  stopNarration();
+  renderScene(0);
+});
+
+if (narrationTranslations.bn.length !== lessonScenes.length || narrationTranslations.hi.length !== lessonScenes.length) {
+  console.error("Translation count does not match the lesson scene count.");
+}
+
+buildSceneButtons();
+loadVoices();
+
+if ("speechSynthesis" in window) {
+  window.speechSynthesis.onvoiceschanged = loadVoices;
+}
+
+renderScene(0);
+
+</script>
+</body>
+</html>
